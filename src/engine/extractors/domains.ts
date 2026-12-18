@@ -106,6 +106,14 @@ export function lookalikeOf(host: string): string | null {
     const distance = levenshtein(deconfuse(label), deconfuse(officialLabel));
     if (officialLabel.length >= 5 && distance > 0 && distance <= (officialLabel.length >= 9 ? 2 : 1)) return official;
     if (deconfuse(label) === deconfuse(brand) && label !== brand) return official;
+    // Imitation cachée dans un domaine composé : « cronopost-online-info.com ».
+    if (officialLabel.length >= 5) {
+      for (const token of label.split("-")) {
+        if (token.length < 4 || token === officialLabel) continue;
+        const d = levenshtein(deconfuse(token), deconfuse(officialLabel));
+        if (d > 0 && d <= (officialLabel.length >= 9 ? 2 : 1)) return official;
+      }
+    }
   }
   return null;
 }

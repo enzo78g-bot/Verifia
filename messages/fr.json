@@ -619,7 +619,13 @@
       "promptInjection": "Tente de manipuler l'outil d'analyse",
       "officialDomainOnly": "Liens uniquement vers des sites officiels connus",
       "oldDomain": "Nom de domaine ancien",
-      "noActionRequested": "Aucune action risquée demandée"
+      "noActionRequested": "Aucune action risquée demandée",
+      "newNumberPretext": "Prétend avoir changé de numéro",
+      "moneyRequest": "Demande d'argent",
+      "easyMoney": "Promesse d'argent facile",
+      "fakePaymentConfirmation": "Fausse confirmation de paiement",
+      "actionRequest": "Vous pousse à agir via un lien",
+      "keywordDomain": "Adresse de site avec des mots d'appât (colis, paiement, compte…)"
     }
   },
   "assistant": {

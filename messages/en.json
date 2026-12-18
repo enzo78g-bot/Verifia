@@ -619,7 +619,13 @@
       "promptInjection": "Tries to manipulate the analysis tool",
       "officialDomainOnly": "Links only to known official sites",
       "oldDomain": "Long-established domain",
-      "noActionRequested": "No risky action requested"
+      "noActionRequested": "No risky action requested",
+      "newNumberPretext": "Claims a new phone number",
+      "moneyRequest": "Asks for money",
+      "easyMoney": "Promise of easy money",
+      "fakePaymentConfirmation": "Fake payment confirmation",
+      "actionRequest": "Pushes you to act through a link",
+      "keywordDomain": "Site address with bait words (parcel, payment, account…)"
     }
   },
   "assistant": {

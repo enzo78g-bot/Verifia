@@ -12,7 +12,7 @@ export function normalize(text: string): string {
 // Liens avec schéma, ou noms de domaine nus suivis d'un chemin (fréquents dans les SMS).
 const URL_WITH_SCHEME = /\bhttps?:\/\/[^\s<>"'()]+/gi;
 const BARE_DOMAIN =
-  /(?<![@\w.-])((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,24}|xn--[a-z0-9-]{2,59}))(\/[^\s<>"'()]*)?/gi;
+  /(?:^|[^@\w.-])((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,24}|xn--[a-z0-9-]{2,59}))(\/[^\s<>"'()]*)?/gi;
 const EMAIL = /\b[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,24}\b/gi;
 // Numéros français (06 12 34 56 78, +33 6 12 34 56 78, 0 805 805 817…).
 const PHONE = /(?:(?:\+|00)33[\s.-]?|\b0)[1-9](?:[\s.-]?\d{2}){4}\b|\b0\s?8\d{2}(?:[\s.-]?\d{3}){2}\b/g;
@@ -61,7 +61,7 @@ export function extractEntities(text: string, extraUrl?: string): Entities {
     const tld = host.split(".").pop() ?? "";
     if (NOT_DOMAINS.test(host)) continue;
     if (!KNOWN_TLDS.has(tld) && !tld.startsWith("xn--")) continue;
-    urls.push(cleanUrl(match[0]));
+    urls.push(cleanUrl(match[1] + (match[2] ?? "")));
   }
   if (extraUrl) urls.unshift(extraUrl.trim());
 

@@ -20,7 +20,8 @@ export const RULES: Rule[] = [
   {
     code: "threat",
     patterns: [
-      /\b(?:sera|seront|va etre|vont etre|risque d'etre) (?:suspendu|bloque|desactive|supprime|cloture|ferme|resilie)e?s?\b/,
+      /\b(?:sera|seront|va etre|vont etre|risque d'etre|a ete|ont ete|est|sont) (?:temporairement |definitivement )?(?:suspendu|bloque|desactive|supprime|cloture|ferme|resilie|restreint|verrouille|interrompu)e?s?\b/,
+      /\b(?:a expire|arrive a expiration|expire (?:aujourd'hui|demain|bientot|dans))\b/,
       /\b(?:poursuites?|huissier|majoration|amende majoree|penalites?|sanctions?|depot de plainte contre vous|mise en demeure)\b/,
       /\b(?:will be (?:suspended|blocked|closed|deleted|terminated)|legal action|penalty)\b/,
     ],
@@ -28,7 +29,9 @@ export const RULES: Rule[] = [
   {
     code: "parcelPretext",
     patterns: [
-      /\b(?:colis|livraison|envoi|paquet)\b.{0,60}\b(?:en attente|bloque|retenu|suspendu|n'a pas pu|echoue|impossible|en cours de retour|a reprogrammer)\b/,
+      /\b(?:colis|livraison|envoi|paquet)\b.{0,60}\b(?:en attente|bloquee?|retenue?|suspendue?|interrompue?|n'a pas pu|echouee?|impossible|en cours de retour|a reprogrammer|ne respecte pas|non conforme)\b/,
+      /\b(?:reprogramme[rz]?|replanifie[rz]?) (?:la|votre) (?:livraison|reception)\b/,
+      /\b(?:chronopost|colissimo|la poste|mondial relay|dhl|ups|fedex|dpd|gls|relais colis)\b.{0,80}\b(?:livraison|colis)\b/,
       /\b(?:votre|your) (?:colis|parcel|package)\b/,
       /\b(?:frais de (?:douane|port|livraison|reexpedition|stockage)|customs fee|shipping fee|redelivery)\b/,
     ],
@@ -52,6 +55,7 @@ export const RULES: Rule[] = [
     code: "bankPretext",
     patterns: [
       /\b(?:conseiller|service) (?:bancaire|fraude|securite|anti-?fraude)\b/,
+      /\b(?:service client|conseiller|service) de votre banque\b/,
       /\b(?:operation|transaction|paiement|virement|connexion|activite) (?:suspecte?|inhabituelle?|frauduleuse?|non autorisee?)\b/,
       /\b(?:securiser|proteger|valider|certifier|reactiver) (?:votre|vos|le|les) (?:compte|carte|acces|operations?)\b/,
       /\b(?:suspicious (?:activity|transaction|login)|unusual activity|secure your account|fraud department)\b/,
@@ -125,6 +129,48 @@ export const RULES: Rule[] = [
     ],
   },
   {
+    code: "newNumberPretext",
+    patterns: [
+      /\b(?:j'ai |nouveau |change de |changer de )(?:un )?(?:nouveau )?(?:numero|num|tel|telephone|portable)\b/,
+      /\b(?:mon |ma )?(?:tel|telephone|portable|phone)\b.{0,30}\b(?:casse|perdu|tombe|vole|hs|en panne|dans l'eau)\b/,
+      /\b(?:new (?:number|phone)|my phone (?:broke|is broken|got lost))\b/,
+    ],
+  },
+  {
+    code: "moneyRequest",
+    patterns: [
+      /\b(?:envoie|envoyer|envoyez|vire|virer|virez|prete|preter|pretez|avance|avancer|transfere|transferer)[- ]?(?:moi|nous)?\b.{0,30}\d+ ?(?:€|eur|euros)/,
+      /\b(?:besoin|faut) (?:que tu (?:me )?fasses|d'un|de) (?:un )?(?:virement|argent|sous|thunes)\b/,
+      /\bje te (?:rembourse|rends)\b/,
+      /\b(?:send|lend|transfer) me\b.{0,30}\d+/,
+    ],
+  },
+  {
+    code: "easyMoney",
+    patterns: [
+      /\b(?:gagne[zr]?|gagnez jusqu'a|revenus?|gains?) (?:jusqu'a )?\d[\d .]* ?(?:€|eur|euros).{0,20}\b(?:par|chaque|\/) ?(?:jour|semaine|mois)\b/,
+      /\b(?:revenus? passifs?|argent facile|gagner de l'argent (?:facilement|rapidement|sans effort)|travail depuis chez (?:vous|soi) .{0,20}\d+ ?€)\b/,
+      /\b(?:earn|make) (?:up to )?\$?\d[\d,]* ?(?:€|\$|eur)? (?:per|a) (?:day|week|month)\b/,
+    ],
+  },
+  {
+    code: "fakePaymentConfirmation",
+    patterns: [
+      /\b(?:vous recevrez|tu recevras|vous allez recevoir|tu vas recevoir) un (?:mail|e-?mail|sms|message) (?:de (?:confirmation|paypal|paiement|leboncoin|vinted)|pour (?:recevoir|valider|confirmer))\b/,
+      /\b(?:paiement|argent) (?:est )?(?:deja )?(?:bloque|en attente|securise) (?:chez|par|sur) (?:paypal|leboncoin|vinted|la plateforme)\b/,
+      /\b(?:j'ai|je vous ai|je t'ai) (?:deja )?(?:paye|envoye l'argent|fait le paiement)\b.{0,60}\b(?:lien|mail|confirmer|valider)\b/,
+    ],
+  },
+  {
+    code: "actionRequest",
+    patterns: [
+      /\b(?:cliquez|cliquer|clique|appuyez|touchez) (?:ici|sur (?:ce|le) lien|sur le lien suivant)\b/,
+      /\b(?:regularise[rz]?|reprogramme[rz]?|reactive[rz]?|debloque[rz]?|renouvele[rz]?|reglez|regler|confirme[rz]?|valide[rz]?|verifie[rz]?|mettez a jour) (?:la situation|votre|vos|le|la|l'|ce|via|ici|en ligne)\b/,
+      /\b(?:via|sur|ici) ?:\s*(?:https?:\/\/)?[a-z0-9-]+\.[a-z]{2,}/,
+      /\b(?:click (?:here|the link)|tap here|verify now|update now|renew now)\b/,
+    ],
+  },
+  {
     code: "noVisit",
     patterns: [
       /\b(?:pas de visite|visite (?:impossible|pas possible)|sans visite|ne (?:peux|pourrai) pas (?:faire|organiser) (?:la|de) visite)\b/,
@@ -142,7 +188,7 @@ export const RULES: Rule[] = [
   {
     code: "prizePretext",
     patterns: [
-      /\b(?:vous avez (?:ete )?(?:gagne|selectionne|tire au sort)|felicitations|grand gagnant|tirage au sort|cadeau (?:offert|gratuit)|lot a retirer)\b/,
+      /\b(?:vous avez (?:ete )?(?:gagne|selectionne|tire au sort)|felicitations|grand gagnant|tirage au sort|cadeau (?:offert|gratuit)|lot a retirer|\d+e? (?:visiteur|client|gagnant))\b/,
       /\b(?:you (?:have )?won|congratulations|you have been selected|claim your (?:prize|reward|gift))\b/,
     ],
   },
@@ -152,6 +198,9 @@ export const RULES: Rule[] = [
       /\b(?:rendement|gains?|benefices?|profits?) (?:garanti|assure|eleve|exceptionnel|de \d+ ?%)\b/,
       /\b\d{1,3} ?% (?:par|chaque|en) (?:jour|semaine|mois)\b/,
       /\b(?:sans risque|risque zero|doublez votre (?:argent|capital)|devenez riche|independance financiere)\b/,
+      /\b(?:robot|bot|algorithme|ia) de trading\b/,
+      /\btrading (?:crypto|automatique|automatise)\b/,
+      /\binvestisse[zr]\b.{0,30}\d+ ?(?:€|eur)/,
       /\b(?:guaranteed (?:returns?|profit)|double your money|risk[- ]free investment)\b/,
     ],
   },
@@ -176,7 +225,7 @@ export const RULES: Rule[] = [
   },
   {
     code: "callbackNumber",
-    patterns: [/\b(?:rappelez|appelez|contactez)[- ](?:nous|le|notre service)?\b.{0,30}\b(?:au|le) (?:\+33|0)\d/],
+    patterns: [/\b(?:rappele[rz]|appele[rz]|contacte[rz])(?:[- ](?:nous|le|notre service))?\b.{0,30}\b(?:au|le) (?:\+33|0)\d/, /\b(?:nous|me) (?:rappeler|contacter) au\b/],
   },
   {
     code: "secrecy",
@@ -194,6 +243,7 @@ export const RULES: Rule[] = [
     patterns: [
       /\b(?:gratuit(?:ement)?|offert)\b.{0,40}\b(?:iphone|ps5|playstation|tv|ordinateur|bon d'achat)\b/,
       /\b(?:prix (?:imbattable|sacrifie)|a saisir d'urgence|bien en dessous du prix)\b/,
+      /\b(?:gagne|remporte|gagner|remporter) (?:un|une|des) (?:iphone|ipad|ps5|playstation|macbook|samsung|tv|television|voyage|bon d'achat|carte cadeau)\b/,
     ],
   },
   {

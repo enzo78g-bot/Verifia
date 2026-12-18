@@ -70,6 +70,8 @@ export function detectEntitySignals(entities: Entities): RawSignal[] {
     const tld = host.split(".").pop() ?? "";
     if (RISKY_TLDS.has(tld)) add("riskyTld", host);
     if ((reg.split(".")[0].match(/-/g) ?? []).length >= 2) add("manyHyphensDomain", host);
+    // Mots d'appât dans un domaine non officiel (relivraison, remboursement, securite…).
+    if (/(colis|livraison|suivi|tracking|parcel|delivery|remboursement|refund|securite|secure|verification|verify|validation|compte|account|login|connexion|paiement|payment|amende|douane|renouvellement|renew|support|assistance)/.test(reg.split(".")[0])) add("keywordDomain", host);
     const lookalike = lookalikeOf(host);
     if (lookalike) add("lookalikeDomain", `${host} ≈ ${lookalike}`);
     else {
