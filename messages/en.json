@@ -321,8 +321,44 @@
   "auth": {
     "loginTitle": "Log in",
     "signupTitle": "Create an account",
-    "unavailable": "User accounts will open soon. You will then be able to keep your analysis history.",
-    "back": "Back to home"
+    "unavailable": "User accounts are not enabled on this server yet. You will soon be able to keep your analysis history.",
+    "back": "Back to home",
+    "loginIntro": "Get back to your history and analyses.",
+    "signupIntro": "Free. Keep your history and find your reports again.",
+    "email": "Email address",
+    "password": "Password",
+    "passwordHint": "At least 12 characters.",
+    "passwordConfirm": "Confirm password",
+    "newPassword": "New password",
+    "acceptTerms": "I accept the terms of use and the privacy policy.",
+    "loginSubmit": "Log in",
+    "signupSubmit": "Create my account",
+    "pending": "One moment…",
+    "forgot": "Forgot your password?",
+    "noAccount": "No account yet?",
+    "haveAccount": "Already have an account?",
+    "forgotTitle": "Forgot password",
+    "forgotIntro": "Enter your address: if an account exists, you will receive a link to choose a new password.",
+    "forgotSubmit": "Send the link",
+    "forgotSent": "If an account exists for this address, an email has just been sent. Check your spam folder.",
+    "resetTitle": "New password",
+    "resetSubmit": "Save",
+    "resetDone": "Your password has been changed.",
+    "signupSent": "Almost done: open the confirmation email we just sent to activate your account.",
+    "logout": "Log out",
+    "account": "My account",
+    "errors": {
+      "emailInvalid": "Invalid email address.",
+      "passwordShort": "The password must be at least 12 characters long.",
+      "passwordMismatch": "The two passwords do not match.",
+      "termsRequired": "You must accept the terms to create an account.",
+      "invalidCredentials": "Wrong email or password.",
+      "emailNotConfirmed": "First confirm your address with the link we emailed you.",
+      "rateLimited": "Too many attempts. Try again in a few minutes.",
+      "linkInvalid": "This link is no longer valid. Request a new one.",
+      "sessionExpired": "Your session has expired. Request a new link.",
+      "generic": "Something went wrong. Try again in a moment."
+    }
   },
   "legal": {
     "draft": "Draft: this text will be completed and reviewed before the service opens to the public.",
@@ -363,5 +399,68 @@
     "title": "Page not found",
     "body": "This page does not exist or has moved.",
     "back": "Back to home"
+  },
+  "account": {
+    "title": "My account",
+    "nav": {
+      "dashboard": "Dashboard",
+      "history": "History",
+      "settings": "Settings"
+    },
+    "welcome": "Hello",
+    "stats": {
+      "total": "Saved analyses",
+      "high": "High risk",
+      "thisMonth": "This month"
+    },
+    "recent": "Latest analyses",
+    "seeAll": "Full history",
+    "empty": "No analyses yet. Analyses you run while logged in will appear here.",
+    "startCheck": "Check something",
+    "table": {
+      "date": "Date",
+      "type": "Type",
+      "category": "Category",
+      "score": "Score",
+      "result": "Result",
+      "actions": "Actions",
+      "view": "View report",
+      "delete": "Delete"
+    },
+    "inputTypes": {
+      "text": "Text",
+      "url": "Link",
+      "image": "Image",
+      "pdf": "PDF"
+    },
+    "status": {
+      "completed": "Completed",
+      "insufficient": "Insufficient analysis",
+      "pending": "In progress",
+      "failed": "Failed"
+    },
+    "levels": {
+      "low": "Low risk",
+      "moderate": "Moderate risk",
+      "high": "High risk"
+    },
+    "deleteConfirm": "Permanently delete this analysis?",
+    "deleted": "Analysis deleted.",
+    "profileTitle": "Profile",
+    "displayName": "Display name",
+    "language": "Preferred language",
+    "keepHistory": "Keep the history of my analyses",
+    "save": "Save",
+    "saved": "Changes saved.",
+    "dataTitle": "My data",
+    "exportBody": "Download all the data linked to your account (profile, analyses, conversations, consents) as JSON.",
+    "exportButton": "Export my data",
+    "deleteTitle": "Delete my account",
+    "deleteBody": "Your account, analyses, files and conversations will be permanently erased. This cannot be undone.",
+    "deleteLabel": "To confirm, type DELETE",
+    "deleteWord": "DELETE",
+    "deleteButton": "Delete my account",
+    "deleteMismatch": "Type exactly DELETE to confirm.",
+    "deleteUnavailable": "Account deletion is not enabled on this server yet."
   }
 }

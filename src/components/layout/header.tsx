@@ -2,7 +2,8 @@ import Link from "next/link";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { href } from "@/lib/routes";
 import { Container } from "@/components/ui/container";
-import { ButtonLink } from "@/components/ui/button";
+import { Suspense } from "react";
+import { HeaderAuth, GuestButtons } from "./header-auth";
 import { Logo } from "./logo";
 import { LanguageSwitcher } from "./language-switcher";
 import { MobileMenu } from "./mobile-menu";
@@ -18,6 +19,7 @@ export async function Header() {
   ];
   const login = { href: href(locale, "login"), label: t.nav.login };
   const signup = { href: href(locale, "signup"), label: t.nav.signup };
+  const authLabels = { login: t.nav.login, signup: t.nav.signup, account: t.auth.account, logout: t.auth.logout };
 
   return (
     <header className="sticky top-0 z-40 border-b border-line/80 bg-surface/85 backdrop-blur">
@@ -39,13 +41,10 @@ export async function Header() {
         </nav>
         <div className="flex items-center gap-2">
           <LanguageSwitcher current={locale} label={t.nav.language} />
-          <div className="hidden items-center gap-2 md:flex">
-            <ButtonLink href={login.href} variant="ghost" size="sm">
-              {login.label}
-            </ButtonLink>
-            <ButtonLink href={signup.href} size="sm">
-              {signup.label}
-            </ButtonLink>
+          <div className="hidden md:block">
+            <Suspense fallback={<GuestButtons locale={locale} labels={authLabels} />}>
+              <HeaderAuth locale={locale} labels={authLabels} />
+            </Suspense>
           </div>
           <MobileMenu items={items} login={login} signup={signup} labels={{ open: t.nav.menu, close: t.nav.close }} />
         </div>

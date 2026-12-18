@@ -1,19 +1,32 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { isLocale, pickLocale } from "@/i18n/config";
+import { refreshSession } from "@/lib/supabase/proxy";
 
-/** Ajoute la langue dans l'adresse quand elle manque : /faq -> /fr/faq. */
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const first = pathname.split("/")[1] ?? "";
-  if (isLocale(first)) return;
 
-  const target = pickLocale(request.headers.get("accept-language"));
-  const url = request.nextUrl.clone();
-  url.pathname = `/${target}${pathname === "/" ? "" : pathname}`;
-  return NextResponse.redirect(url);
+  // 1. Ajoute la langue dans l'adresse quand elle manque : /faq -> /fr/faq.
+  if (!isLocale(first)) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${pickLocale(request.headers.get("accept-language"))}${pathname === "/" ? "" : pathname}`;
+    return NextResponse.redirect(url);
+  }
+
+  // 2. Rafraîchit la session de l'utilisateur connecté.
+  const { response, userId } = await refreshSession(request, NextResponse.next({ request }));
+
+  // 3. L'espace compte est réservé aux utilisateurs connectés.
+  if (!userId && pathname.startsWith(`/${first}/account`)) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${first}/login`;
+    url.search = `?next=${encodeURIComponent(pathname)}`;
+    return NextResponse.redirect(url);
+  }
+  return response;
 }
 
 export const config = {
-  // Ignore les fichiers internes de Next.js et les fichiers statiques.
-  matcher: ["/((?!_next|api|.*\\..*).*)"],
+  // Ignore les fichiers internes, l'API et les routes d'authentification.
+  matcher: ["/((?!_next|api|auth|.*\\..*).*)"],
 };

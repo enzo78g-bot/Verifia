@@ -321,8 +321,44 @@
   "auth": {
     "loginTitle": "Connexion",
     "signupTitle": "Créer un compte",
-    "unavailable": "Les comptes utilisateurs ouvriront prochainement. Vous pourrez alors conserver votre historique d'analyses.",
-    "back": "Retour à l'accueil"
+    "unavailable": "Les comptes utilisateurs ne sont pas encore activés sur ce serveur. Vous pourrez bientôt conserver votre historique d'analyses.",
+    "back": "Retour à l'accueil",
+    "loginIntro": "Retrouvez votre historique et vos analyses.",
+    "signupIntro": "Gratuit. Conservez votre historique et retrouvez vos rapports.",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "passwordHint": "12 caractères minimum.",
+    "passwordConfirm": "Confirmez le mot de passe",
+    "newPassword": "Nouveau mot de passe",
+    "acceptTerms": "J'accepte les conditions générales et la politique de confidentialité.",
+    "loginSubmit": "Se connecter",
+    "signupSubmit": "Créer mon compte",
+    "pending": "Un instant…",
+    "forgot": "Mot de passe oublié ?",
+    "noAccount": "Pas encore de compte ?",
+    "haveAccount": "Déjà un compte ?",
+    "forgotTitle": "Mot de passe oublié",
+    "forgotIntro": "Indiquez votre adresse : si un compte existe, vous recevrez un lien pour choisir un nouveau mot de passe.",
+    "forgotSubmit": "Envoyer le lien",
+    "forgotSent": "Si un compte existe pour cette adresse, un e-mail vient d'être envoyé. Pensez à vérifier vos indésirables.",
+    "resetTitle": "Nouveau mot de passe",
+    "resetSubmit": "Enregistrer",
+    "resetDone": "Votre mot de passe a été modifié.",
+    "signupSent": "Presque terminé : ouvrez l'e-mail de confirmation que nous venons d'envoyer pour activer votre compte.",
+    "logout": "Se déconnecter",
+    "account": "Mon espace",
+    "errors": {
+      "emailInvalid": "Adresse e-mail invalide.",
+      "passwordShort": "Le mot de passe doit contenir au moins 12 caractères.",
+      "passwordMismatch": "Les deux mots de passe ne correspondent pas.",
+      "termsRequired": "Vous devez accepter les conditions pour créer un compte.",
+      "invalidCredentials": "E-mail ou mot de passe incorrect.",
+      "emailNotConfirmed": "Confirmez d'abord votre adresse avec le lien reçu par e-mail.",
+      "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
+      "linkInvalid": "Ce lien n'est plus valide. Demandez-en un nouveau.",
+      "sessionExpired": "Votre session a expiré. Demandez un nouveau lien.",
+      "generic": "Une erreur est survenue. Réessayez dans un instant."
+    }
   },
   "legal": {
     "draft": "Brouillon : ce texte sera complété et validé avant l'ouverture publique du service.",
@@ -363,5 +399,68 @@
     "title": "Page introuvable",
     "body": "Cette page n'existe pas ou a été déplacée.",
     "back": "Retour à l'accueil"
+  },
+  "account": {
+    "title": "Mon espace",
+    "nav": {
+      "dashboard": "Tableau de bord",
+      "history": "Historique",
+      "settings": "Paramètres"
+    },
+    "welcome": "Bonjour",
+    "stats": {
+      "total": "Analyses enregistrées",
+      "high": "Risque élevé",
+      "thisMonth": "Ce mois-ci"
+    },
+    "recent": "Dernières analyses",
+    "seeAll": "Tout l'historique",
+    "empty": "Aucune analyse pour l'instant. Les analyses que vous lancerez connecté apparaîtront ici.",
+    "startCheck": "Vérifier un contenu",
+    "table": {
+      "date": "Date",
+      "type": "Type",
+      "category": "Catégorie",
+      "score": "Score",
+      "result": "Résultat",
+      "actions": "Actions",
+      "view": "Voir le rapport",
+      "delete": "Supprimer"
+    },
+    "inputTypes": {
+      "text": "Texte",
+      "url": "Lien",
+      "image": "Image",
+      "pdf": "PDF"
+    },
+    "status": {
+      "completed": "Terminée",
+      "insufficient": "Analyse insuffisante",
+      "pending": "En cours",
+      "failed": "Échec"
+    },
+    "levels": {
+      "low": "Risque faible",
+      "moderate": "Risque modéré",
+      "high": "Risque élevé"
+    },
+    "deleteConfirm": "Supprimer définitivement cette analyse ?",
+    "deleted": "Analyse supprimée.",
+    "profileTitle": "Profil",
+    "displayName": "Nom affiché",
+    "language": "Langue préférée",
+    "keepHistory": "Conserver l'historique de mes analyses",
+    "save": "Enregistrer",
+    "saved": "Modifications enregistrées.",
+    "dataTitle": "Mes données",
+    "exportBody": "Téléchargez toutes les données liées à votre compte (profil, analyses, conversations, consentements) au format JSON.",
+    "exportButton": "Exporter mes données",
+    "deleteTitle": "Supprimer mon compte",
+    "deleteBody": "Votre compte, vos analyses, vos fichiers et vos conversations seront effacés définitivement. Cette action est irréversible.",
+    "deleteLabel": "Pour confirmer, tapez SUPPRIMER",
+    "deleteWord": "SUPPRIMER",
+    "deleteButton": "Supprimer mon compte",
+    "deleteMismatch": "Tapez exactement SUPPRIMER pour confirmer.",
+    "deleteUnavailable": "La suppression du compte n'est pas encore activée sur ce serveur."
   }
 }
