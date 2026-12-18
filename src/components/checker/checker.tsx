@@ -1,0 +1,222 @@
+"use client";
+
+import { useId, useRef, useState } from "react";
+import { FileText, Link2, MessageSquareText, Upload, X, ShieldCheck } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Notice } from "@/components/ui/notice";
+import { cn } from "@/lib/cn";
+import { acceptAttribute, validateFile, validateText, validateUrl, type SubmissionError } from "@/lib/submission";
+import type { Dictionary } from "@/i18n/dictionaries";
+
+type Mode = "text" | "url" | "file";
+
+/**
+ * Zone centrale de vérification.
+ * engineAvailable vaut false tant que le moteur (Phase 4) n'existe pas :
+ * la saisie est validée, puis un message honnête explique que l'analyse n'est pas disponible.
+ */
+export function Checker({ t, engineAvailable = false }: { t: Dictionary["checker"]; engineAvailable?: boolean }) {
+  const [mode, setMode] = useState<Mode>("text");
+  const [text, setText] = useState("");
+  const [url, setUrl] = useState("");
+  const [file, setFile] = useState<File | null>(null);
+  const [error, setError] = useState<SubmissionError | null>(null);
+  const [unavailable, setUnavailable] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const textId = useId();
+  const urlId = useId();
+  const fileId = useId();
+  const errorId = useId();
+
+  const tabs: { key: Mode; label: string; Icon: typeof FileText }[] = [
+    { key: "text", label: t.tabs.text, Icon: MessageSquareText },
+    { key: "url", label: t.tabs.url, Icon: Link2 },
+    { key: "file", label: t.tabs.file, Icon: FileText },
+  ];
+
+  const fieldClasses =
+    "mt-2 w-full rounded-xl border border-line bg-surface text-sm text-ink placeholder:text-ink-subtle focus:border-brand-400 focus:outline-none focus:ring-4 focus:ring-brand-100";
+
+  function reset() {
+    setError(null);
+    setUnavailable(false);
+  }
+
+  function pickFile(next: File | null) {
+    reset();
+    setFile(next);
+    if (next) setError(validateFile(next));
+  }
+
+  function onSubmit(event: React.FormEvent) {
+    event.preventDefault();
+    const problem = mode === "text" ? validateText(text) : mode === "url" ? validateUrl(url) : validateFile(file);
+    setError(problem);
+    if (problem) return;
+    if (!engineAvailable) setUnavailable(true);
+  }
+
+  return (
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      className="rounded-2xl border border-line bg-surface p-4 text-left shadow-[var(--shadow-raised)] sm:p-6"
+    >
+      <h2 className="text-base font-semibold text-ink">{t.title}</h2>
+
+      <div role="tablist" className="mt-4 grid grid-cols-3 gap-1 rounded-xl bg-surface-muted p-1">
+        {tabs.map(({ key, label, Icon }) => (
+          <button
+            key={key}
+            type="button"
+            role="tab"
+            aria-selected={mode === key}
+            onClick={() => {
+              setMode(key);
+              reset();
+            }}
+            className={cn(
+              "flex items-center justify-center gap-2 rounded-lg px-2 py-2 text-xs font-medium transition-colors sm:text-sm",
+              mode === key ? "bg-surface text-ink shadow-sm" : "text-ink-muted hover:text-ink",
+            )}
+          >
+            <Icon aria-hidden className="size-4 shrink-0" />
+            <span className="truncate">{label}</span>
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-4">
+        {mode === "text" && (
+          <>
+            <label htmlFor={textId} className="text-sm font-medium text-ink">
+              {t.textLabel}
+            </label>
+            <textarea
+              id={textId}
+              value={text}
+              onChange={(e) => {
+                setText(e.target.value);
+                reset();
+              }}
+              rows={6}
+              placeholder={t.textPlaceholder}
+              aria-invalid={!!error}
+              aria-describedby={error ? errorId : undefined}
+              className={cn(fieldClasses, "resize-y p-3")}
+            />
+          </>
+        )}
+
+        {mode === "url" && (
+          <>
+            <label htmlFor={urlId} className="text-sm font-medium text-ink">
+              {t.urlLabel}
+            </label>
+            <input
+              id={urlId}
+              type="url"
+              inputMode="url"
+              autoComplete="off"
+              value={url}
+              onChange={(e) => {
+                setUrl(e.target.value);
+                reset();
+              }}
+              placeholder={t.urlPlaceholder}
+              aria-invalid={!!error}
+              aria-describedby={error ? errorId : undefined}
+              className={cn(fieldClasses, "h-12 px-3")}
+            />
+          </>
+        )}
+
+        {mode === "file" && (
+          <>
+            <p id={fileId} className="text-sm font-medium text-ink">
+              {t.fileLabel}
+            </p>
+            {file ? (
+              <div className="mt-2 flex items-center justify-between gap-3 rounded-xl border border-line bg-surface-muted p-3">
+                <div className="flex min-w-0 items-center gap-3">
+                  <FileText aria-hidden className="size-5 shrink-0 text-brand-600" />
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-medium text-ink">{file.name}</p>
+                    <p className="text-xs text-ink-subtle">{(file.size / 1024 / 1024).toFixed(2)} {t.fileUnit}</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    pickFile(null);
+                    if (inputRef.current) inputRef.current.value = "";
+                  }}
+                  aria-label={t.fileRemove}
+                  className="rounded-lg p-2 text-ink-muted hover:bg-surface hover:text-ink"
+                >
+                  <X aria-hidden className="size-4" />
+                </button>
+              </div>
+            ) : (
+              <div
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  setDragging(true);
+                }}
+                onDragLeave={() => setDragging(false)}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  setDragging(false);
+                  pickFile(e.dataTransfer.files[0] ?? null);
+                }}
+                className={cn(
+                  "mt-2 flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed p-8 text-center transition-colors",
+                  dragging ? "border-brand-400 bg-brand-50" : "border-line bg-surface-muted",
+                )}
+              >
+                <Upload aria-hidden className="size-6 text-brand-600" />
+                <Button variant="secondary" size="sm" onClick={() => inputRef.current?.click()}>
+                  {t.fileChoose}
+                </Button>
+                <p className="text-xs text-ink-muted">{t.fileDrop}</p>
+              </div>
+            )}
+            <input
+              ref={inputRef}
+              type="file"
+              accept={acceptAttribute}
+              aria-labelledby={fileId}
+              className="sr-only"
+              tabIndex={-1}
+              onChange={(e) => pickFile(e.target.files?.[0] ?? null)}
+            />
+            <p className="mt-2 text-xs text-ink-subtle">{t.fileHint}</p>
+          </>
+        )}
+      </div>
+
+      {error && (
+        <p id={errorId} role="alert" className="mt-3 text-sm text-risk-high">
+          {t.errors[error]}
+        </p>
+      )}
+
+      {unavailable && (
+        <Notice tone="warning" title={t.unavailableTitle} className="mt-4 animate-fade-in">
+          {t.unavailableBody}
+        </Notice>
+      )}
+
+      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="flex items-start gap-2 text-xs text-ink-subtle">
+          <ShieldCheck aria-hidden className="mt-px size-4 shrink-0 text-risk-low" />
+          {t.privacy}
+        </p>
+        <Button type="submit" size="lg" className="shrink-0">
+          {t.submit}
+        </Button>
+      </div>
+    </form>
+  );
+}

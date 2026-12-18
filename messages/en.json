@@ -1,0 +1,367 @@
+{
+  "meta": {
+    "title": "Verifia — Check if it's a scam",
+    "description": "Paste a text message, an email, a listing or a link: Verifia analyses the signs of fraud and tells you what to do."
+  },
+  "devBanner": "Verifia is under construction: automatic analysis is not available yet.",
+  "nav": {
+    "check": "Check",
+    "howItWorks": "How it works",
+    "prevention": "Prevention",
+    "pricing": "Plans",
+    "faq": "FAQ",
+    "login": "Log in",
+    "signup": "Create an account",
+    "menu": "Menu",
+    "close": "Close menu",
+    "language": "Language",
+    "skipToContent": "Skip to content"
+  },
+  "checker": {
+    "title": "What do you want to check?",
+    "tabs": {
+      "text": "Text",
+      "url": "Link",
+      "file": "File"
+    },
+    "textLabel": "Paste the message, email or listing",
+    "textPlaceholder": "E.g. \"Your parcel is on hold, pay a €1.99 customs fee at this link…\"",
+    "urlLabel": "Address of the website or link you received",
+    "urlPlaceholder": "https://…",
+    "fileLabel": "Upload a screenshot, a photo or a PDF",
+    "fileHint": "JPEG, PNG, WebP, HEIC or PDF, up to 10 MB.",
+    "fileChoose": "Choose a file",
+    "fileDrop": "or drop it here",
+    "fileRemove": "Remove file",
+    "submit": "Analyse",
+    "privacy": "Never send passwords or bank codes. They are never needed for the analysis.",
+    "errors": {
+      "textTooShort": "The text is too short to analyse: paste at least 20 characters.",
+      "textTooLong": "The text is longer than 10,000 characters. Keep the suspicious part.",
+      "urlInvalid": "This address is not valid. It must start with http:// or https://.",
+      "fileMissing": "Choose a file first.",
+      "fileType": "This file type is not accepted. Allowed formats: JPEG, PNG, WebP, HEIC or PDF.",
+      "fileSize": "The file is larger than 10 MB. Try a lighter screenshot."
+    },
+    "unavailableTitle": "Analysis not available yet",
+    "unavailableBody": "Your input is valid, but the analysis engine is under construction. Nothing was sent or stored.",
+    "fileUnit": "MB"
+  },
+  "home": {
+    "eyebrow": "Scam check",
+    "heroTitle": "Doubt about a message? Check before you click.",
+    "heroSubtitle": "Text message, email, listing, website or document: Verifia spots the signs of fraud, explains its reasoning and tells you what to do.",
+    "heroPoints": [
+      "No sign-up needed",
+      "Every warning sign explained",
+      "Advice and official contacts"
+    ],
+    "typesTitle": "Scams Verifia will analyse",
+    "typesSubtitle": "The first six categories arrive with the first version. The others will follow.",
+    "soon": "Soon",
+    "stepsTitle": "How it works",
+    "stepsSubtitle": "Three steps, a few seconds.",
+    "advantagesTitle": "Why Verifia",
+    "plansTitle": "Plans",
+    "plansSubtitle": "Prices will be announced at launch.",
+    "plansLink": "Compare plans",
+    "faqTitle": "Frequently asked questions",
+    "faqLink": "See all questions"
+  },
+  "categories": {
+    "sms": {
+      "title": "Scam text messages",
+      "body": "Parcel on hold, unpaid fine, account to update."
+    },
+    "phishing": {
+      "title": "Phishing emails",
+      "body": "Fake messages from your bank, tax office or energy supplier."
+    },
+    "fakeSite": {
+      "title": "Fake websites",
+      "body": "Ghost shops and copies of official websites."
+    },
+    "marketplace": {
+      "title": "Leboncoin, Vinted, Marketplace",
+      "body": "Fake buyers, fake secure payments, links off the platform."
+    },
+    "housing": {
+      "title": "Fake rental listings",
+      "body": "Too good to be true, landlord abroad, deposit before viewing."
+    },
+    "bank": {
+      "title": "Fake bank advisers",
+      "body": "Urgent call or text to \"secure\" your account."
+    },
+    "holiday": {
+      "title": "Holiday rentals",
+      "body": "Fake holiday listings and deposits by bank transfer."
+    },
+    "phone": {
+      "title": "Fake phone calls",
+      "body": "Spoofed numbers, fake tech support."
+    },
+    "contest": {
+      "title": "Fake contests and gifts",
+      "body": "Unexpected prize in exchange for delivery fees."
+    },
+    "investment": {
+      "title": "Investment and crypto",
+      "body": "Guaranteed returns, unauthorised platforms."
+    },
+    "romance": {
+      "title": "Romance scams",
+      "body": "Online relationship followed by requests for money."
+    },
+    "identity": {
+      "title": "Identity theft",
+      "body": "Requests for ID documents or a selfie."
+    },
+    "documents": {
+      "title": "Fake documents and invoices",
+      "body": "Altered invoices, changed bank details, fake orders."
+    }
+  },
+  "steps": [
+    {
+      "title": "Share what worries you",
+      "body": "Paste a message or a link, or upload a screenshot or a PDF."
+    },
+    {
+      "title": "Verifia analyses the signs",
+      "body": "Urgent wording, links and domains, payment requests, known scam database."
+    },
+    {
+      "title": "You know what to do",
+      "body": "An explained risk score, the checks performed, their limits and the right moves."
+    }
+  ],
+  "advantages": [
+    {
+      "title": "An explained score",
+      "body": "Every score comes from specific, quoted signs, never from a hunch."
+    },
+    {
+      "title": "Honest about its limits",
+      "body": "Verifia says what it could check, what it could not, and never claims certainty without proof."
+    },
+    {
+      "title": "Your data protected",
+      "body": "Hosted in Europe, never sold, deletable at any time."
+    },
+    {
+      "title": "Practical advice",
+      "body": "What to answer, how to check, who to contact if you already paid."
+    }
+  ],
+  "plans": {
+    "priceSoon": "Price at launch",
+    "free": {
+      "name": "Free",
+      "tagline": "To check a message now and then.",
+      "features": [
+        "Limited number of analyses",
+        "Full verification engine",
+        "Discreet, clearly labelled ads"
+      ]
+    },
+    "premium": {
+      "name": "Premium",
+      "tagline": "To check without counting.",
+      "features": [
+        "More analyses",
+        "Full history",
+        "AI assistant after each analysis",
+        "No ads"
+      ]
+    },
+    "pro": {
+      "name": "Business",
+      "tagline": "For teams and companies.",
+      "features": [
+        "Several users and roles",
+        "Team dashboard",
+        "Bulk analyses",
+        "API depending on the plan"
+      ]
+    }
+  },
+  "faq": [
+    {
+      "q": "Can Verifia tell me for certain that a message is a scam?",
+      "a": "No. Verifia gives a risk level based on verifiable signs and explains its reasoning. A low score does not guarantee a message is safe: if in doubt, contact the organisation through an official channel you know."
+    },
+    {
+      "q": "Do I need an account?",
+      "a": "No, analysis will work without signing up, within a daily limit. An account will let you keep your history."
+    },
+    {
+      "q": "What happens to the content I send?",
+      "a": "It is only used for your analysis. It is never sold or used to train external systems. Without an account, it is deleted after 24 hours."
+    },
+    {
+      "q": "Can I send a screenshot?",
+      "a": "Yes: screenshots, photos and PDFs will be accepted, up to 10 MB. Hide your personal information if you can."
+    },
+    {
+      "q": "I already paid or gave my codes, what should I do?",
+      "a": "Call your bank immediately to block your card or the transfer, change your passwords, then see our prevention centre for official steps."
+    },
+    {
+      "q": "Is Verifia available in other languages?",
+      "a": "Verifia is available in French and English. More languages will follow."
+    }
+  ],
+  "howItWorks": {
+    "title": "How Verifia works",
+    "intro": "Verifia does not just ask an AI for its opinion. It combines several methods and clearly separates what is observed, what is verified and what remains a hypothesis.",
+    "layersTitle": "Four levels of information, always kept apart",
+    "layers": [
+      {
+        "title": "Observed facts",
+        "body": "What is actually in your content: links, amounts, numbers, urgent wording."
+      },
+      {
+        "title": "External checks",
+        "body": "What public sources confirm: domain age, certificate, malicious site lists, known scam database."
+      },
+      {
+        "title": "AI hypotheses",
+        "body": "What the AI infers from the context, shown as a hypothesis and weighted accordingly."
+      },
+      {
+        "title": "Conclusion",
+        "body": "The score and recommendations, calculated from the three levels above."
+      }
+    ],
+    "scoreTitle": "A calculated score, not a guess",
+    "scoreBody": "Each sign has a weight set in advance and tested on real examples. The 0–100 score is calculated by a documented formula: the AI spots signs, it never picks the score.",
+    "levels": [
+      {
+        "range": "0 – 30",
+        "label": "Low risk"
+      },
+      {
+        "range": "31 – 69",
+        "label": "Moderate risk"
+      },
+      {
+        "range": "70 – 100",
+        "label": "High risk"
+      }
+    ],
+    "confidenceTitle": "Confidence and limits",
+    "confidenceBody": "The confidence level reflects how much information was available, not the probability of fraud. When there is not enough to go on, Verifia says so (\"Insufficient analysis\") instead of making up an answer."
+  },
+  "prevention": {
+    "title": "Prevention centre",
+    "intro": "Good habits to avoid scams, and the official steps if you are a victim.",
+    "reflexesTitle": "Five habits to adopt",
+    "reflexes": [
+      "Beware of urgency: a bank or a public body never pressures you to pay within the hour.",
+      "Do not click links received by text or email: type the official website address yourself.",
+      "Never share a code received by text, or your bank codes, even with an \"adviser\".",
+      "On Leboncoin or Vinted, stay on the platform to chat and pay.",
+      "Never send money for a rental before visiting it and checking the landlord."
+    ],
+    "victimTitle": "Think you are a victim?",
+    "victimSteps": [
+      "Contact your bank immediately to block your card or stop a transfer.",
+      "Change the passwords of the accounts involved.",
+      "Keep the evidence: screenshots, messages, numbers, payment references.",
+      "Report it and file a complaint with the services below."
+    ],
+    "resourcesTitle": "Official services (France)",
+    "resources": [
+      {
+        "name": "17Cyber",
+        "body": "Diagnosis, advice and a chat with a police officer or gendarme, 24/7.",
+        "href": "https://17cyber.gouv.fr/"
+      },
+      {
+        "name": "Info Escroqueries",
+        "body": "0 805 805 817, free call, Monday to Friday, 9 am to 6:30 pm.",
+        "href": "tel:+33805805817"
+      },
+      {
+        "name": "Pharos",
+        "body": "Report illegal content online.",
+        "href": "https://www.internet-signalement.gouv.fr/"
+      },
+      {
+        "name": "Signal Spam",
+        "body": "Report a fraudulent or unwanted email.",
+        "href": "https://www.signal-spam.fr/"
+      },
+      {
+        "name": "Online complaint for scams",
+        "body": "French public service: Internet scams (Thésée platform).",
+        "href": "https://www.service-public.fr/particuliers/vosdroits/N31138"
+      },
+      {
+        "name": "Perceval",
+        "body": "Report bank card fraud if you still have your card.",
+        "href": "https://www.service-public.fr/particuliers/vosdroits/R46526"
+      }
+    ],
+    "sourcesNote": "Contact details checked in December 2026 on the official websites."
+  },
+  "pricing": {
+    "title": "Verifia plans",
+    "intro": "Three plans, for individuals and businesses. Prices will be announced at launch; payment is not open yet."
+  },
+  "faqPage": {
+    "title": "Frequently asked questions"
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "The contact form will open together with user accounts. Until then, no request can be sent from this site.",
+    "urgent": "If a scam is happening right now, do not wait: call your bank and see the prevention centre."
+  },
+  "auth": {
+    "loginTitle": "Log in",
+    "signupTitle": "Create an account",
+    "unavailable": "User accounts will open soon. You will then be able to keep your analysis history.",
+    "back": "Back to home"
+  },
+  "legal": {
+    "draft": "Draft: this text will be completed and reviewed before the service opens to the public.",
+    "noticeTitle": "Legal notice",
+    "notice": [
+      "Publisher: [to be completed: name and legal form of the entity, address, registration number].",
+      "Publication director: [to be completed].",
+      "Hosting: Vercel Inc. for the website; Supabase for data, in a European region."
+    ],
+    "privacyTitle": "Privacy policy",
+    "privacy": [
+      "Submitted content is only used to produce your analysis.",
+      "It is never sold or used to train external systems without your consent.",
+      "Without an account, an analysis is deleted after 24 hours. With an account, it is kept until you delete it or your account.",
+      "You can export or delete your data at any time from your settings.",
+      "Contributing to the community scam database will require separate, revocable consent."
+    ],
+    "termsTitle": "Terms of use",
+    "terms": [
+      "Verifia provides decision support. The risk score is not a certainty and does not replace checking with the organisation concerned.",
+      "You may not use the service to submit illegal content or to bypass usage limits.",
+      "Terms for paid plans will be specified at launch."
+    ]
+  },
+  "footer": {
+    "tagline": "Check before you click, pay or reply.",
+    "product": "Product",
+    "resources": "Resources",
+    "legal": "Legal",
+    "contact": "Contact",
+    "notice": "Legal notice",
+    "privacy": "Privacy",
+    "terms": "Terms of use",
+    "disclaimer": "Verifia helps spot scams but does not guarantee that content is safe. In an emergency, contact your bank.",
+    "rights": "Verifia"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This page does not exist or has moved.",
+    "back": "Back to home"
+  }
+}

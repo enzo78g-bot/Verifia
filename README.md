@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Verifia
 
-## Getting Started
+SaaS anti-arnaque : l'utilisateur colle un SMS, un e-mail, une annonce, un lien ou une capture, et Verifia calcule un score de risque expliqué.
 
-First, run the development server:
+## État
+
+| Phase | Contenu | État |
+| --- | --- | --- |
+| 1 | Analyse et architecture | Validée |
+| 2 | Fondations : design system, pages, FR/EN | Terminée |
+| 3 | Backend Supabase, comptes, RLS | À faire |
+| 4 | Moteur antifraude | À faire |
+| 5 | Assistant IA | À faire |
+| 6 | Offres et paiement | À faire |
+| 7 | Administration et communauté | À faire |
+| 8 | Tests et lancement | À faire |
+
+## Démarrer en local
+
+Il faut Node.js 22 ou plus récent.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Commandes utiles
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm test         # tests unitaires (Vitest)
+npm run lint     # vérification du style de code
+npm run build    # build de production
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Organisation
 
-## Learn More
+- `src/app/[locale]/` : les pages, en `/fr/...` et `/en/...`
+- `src/components/` : composants d'interface (`ui/` pour les briques de base)
+- `src/i18n/` : configuration des langues ; `messages/fr.json` et `messages/en.json` contiennent tous les textes
+- `src/lib/` : utilitaires (adresses du site, validation des saisies)
+- `src/proxy.ts` : ajoute la langue dans l'adresse (`/faq` devient `/fr/faq`)
+- `tests/unit/` : tests automatiques
 
-To learn more about Next.js, take a look at the following resources:
+## Règles du projet
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Aucun texte en dur dans les composants : tout passe par `messages/*.json`. Un test vérifie que le français et l'anglais ont les mêmes clés.
+- Aucune fonctionnalité factice : ce qui n'est pas encore branché l'indique clairement.
+- Aucune clé secrète dans le code : voir `.env.example`.

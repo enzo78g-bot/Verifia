@@ -1,0 +1,367 @@
+{
+  "meta": {
+    "title": "Verifia — Vérifiez si c'est une arnaque",
+    "description": "Collez un SMS, un e-mail, une annonce ou un lien : Verifia analyse les indices de fraude et vous explique quoi faire."
+  },
+  "devBanner": "Verifia est en cours de construction : l'analyse automatique n'est pas encore disponible.",
+  "nav": {
+    "check": "Vérifier",
+    "howItWorks": "Comment ça marche",
+    "prevention": "Prévention",
+    "pricing": "Offres",
+    "faq": "FAQ",
+    "login": "Connexion",
+    "signup": "Créer un compte",
+    "menu": "Menu",
+    "close": "Fermer le menu",
+    "language": "Langue",
+    "skipToContent": "Aller au contenu"
+  },
+  "checker": {
+    "title": "Que voulez-vous vérifier ?",
+    "tabs": {
+      "text": "Texte",
+      "url": "Lien",
+      "file": "Fichier"
+    },
+    "textLabel": "Collez le message, l'e-mail ou l'annonce",
+    "textPlaceholder": "Ex. : « Votre colis est bloqué, réglez 1,99 € de frais de douane sur ce lien… »",
+    "urlLabel": "Adresse du site ou du lien reçu",
+    "urlPlaceholder": "https://…",
+    "fileLabel": "Importer une capture d'écran, une photo ou un PDF",
+    "fileHint": "JPEG, PNG, WebP, HEIC ou PDF, 10 Mo maximum.",
+    "fileChoose": "Choisir un fichier",
+    "fileDrop": "ou glissez-le ici",
+    "fileRemove": "Retirer le fichier",
+    "submit": "Analyser",
+    "privacy": "N'envoyez pas vos mots de passe ni vos codes bancaires. Ils ne sont jamais nécessaires à l'analyse.",
+    "errors": {
+      "textTooShort": "Le texte est trop court pour être analysé : collez au moins 20 caractères.",
+      "textTooLong": "Le texte dépasse 10 000 caractères. Gardez la partie suspecte.",
+      "urlInvalid": "Cette adresse n'est pas valide. Elle doit commencer par http:// ou https://.",
+      "fileMissing": "Choisissez d'abord un fichier.",
+      "fileType": "Ce type de fichier n'est pas accepté. Formats possibles : JPEG, PNG, WebP, HEIC ou PDF.",
+      "fileSize": "Le fichier dépasse 10 Mo. Essayez une capture plus légère."
+    },
+    "unavailableTitle": "Analyse pas encore disponible",
+    "unavailableBody": "Votre saisie est valide, mais le moteur d'analyse est en cours de construction. Rien n'a été envoyé ni enregistré.",
+    "fileUnit": "Mo"
+  },
+  "home": {
+    "eyebrow": "Analyse anti-arnaque",
+    "heroTitle": "Un doute sur un message ? Vérifiez avant de cliquer.",
+    "heroSubtitle": "SMS, e-mail, annonce, site ou document : Verifia repère les indices de fraude, vous explique son raisonnement et vous dit quoi faire.",
+    "heroPoints": [
+      "Sans inscription",
+      "Explication claire de chaque indice",
+      "Conseils et démarches officielles"
+    ],
+    "typesTitle": "Les arnaques que Verifia saura analyser",
+    "typesSubtitle": "Les six premières catégories arrivent avec la première version. Les autres suivront.",
+    "soon": "Bientôt",
+    "stepsTitle": "Comment ça marche",
+    "stepsSubtitle": "Trois étapes, quelques secondes.",
+    "advantagesTitle": "Pourquoi Verifia",
+    "plansTitle": "Les offres",
+    "plansSubtitle": "Les prix seront annoncés au lancement.",
+    "plansLink": "Comparer les offres",
+    "faqTitle": "Questions fréquentes",
+    "faqLink": "Voir toutes les questions"
+  },
+  "categories": {
+    "sms": {
+      "title": "SMS frauduleux",
+      "body": "Colis bloqué, amende impayée, compte CPF ou Ameli à mettre à jour."
+    },
+    "phishing": {
+      "title": "E-mails de phishing",
+      "body": "Faux messages de banque, d'impôts ou de fournisseur d'énergie."
+    },
+    "fakeSite": {
+      "title": "Faux sites Internet",
+      "body": "Boutiques fantômes et copies de sites officiels."
+    },
+    "marketplace": {
+      "title": "Leboncoin, Vinted, Marketplace",
+      "body": "Faux acheteurs, faux paiements sécurisés, liens hors plateforme."
+    },
+    "housing": {
+      "title": "Fausses annonces immobilières",
+      "body": "Logement trop beau, propriétaire à l'étranger, dépôt avant visite."
+    },
+    "bank": {
+      "title": "Faux conseillers bancaires",
+      "body": "Appel ou SMS urgent pour « sécuriser » votre compte."
+    },
+    "holiday": {
+      "title": "Locations saisonnières",
+      "body": "Fausses annonces de vacances et acomptes par virement."
+    },
+    "phone": {
+      "title": "Faux appels",
+      "body": "Usurpation de numéro, faux support technique."
+    },
+    "contest": {
+      "title": "Faux concours et cadeaux",
+      "body": "Gain inattendu contre des frais de livraison."
+    },
+    "investment": {
+      "title": "Investissements et crypto",
+      "body": "Rendements garantis, plateformes non autorisées."
+    },
+    "romance": {
+      "title": "Arnaques sentimentales",
+      "body": "Relation en ligne suivie de demandes d'argent."
+    },
+    "identity": {
+      "title": "Usurpation d'identité",
+      "body": "Demande de pièces d'identité ou de selfie."
+    },
+    "documents": {
+      "title": "Faux documents et factures",
+      "body": "Factures modifiées, RIB changé, faux bons de commande."
+    }
+  },
+  "steps": [
+    {
+      "title": "Partagez ce qui vous inquiète",
+      "body": "Collez un message ou un lien, ou importez une capture d'écran ou un PDF."
+    },
+    {
+      "title": "Verifia analyse les indices",
+      "body": "Formulations d'urgence, liens et domaines, demandes de paiement, base d'arnaques connues."
+    },
+    {
+      "title": "Vous savez quoi faire",
+      "body": "Un score de risque expliqué, les vérifications faites, leurs limites et les bons réflexes."
+    }
+  ],
+  "advantages": [
+    {
+      "title": "Un score expliqué",
+      "body": "Chaque note vient d'indices précis et cités, jamais d'une impression."
+    },
+    {
+      "title": "Honnête sur ses limites",
+      "body": "Verifia indique ce qu'il a pu vérifier, ce qu'il n'a pas pu, et ne se dit jamais certain sans preuve."
+    },
+    {
+      "title": "Vos données protégées",
+      "body": "Hébergement en Europe, aucune revente, suppression à tout moment."
+    },
+    {
+      "title": "Conseils concrets",
+      "body": "Que répondre, comment vérifier, qui contacter si vous avez déjà payé."
+    }
+  ],
+  "plans": {
+    "priceSoon": "Prix au lancement",
+    "free": {
+      "name": "Gratuit",
+      "tagline": "Pour vérifier un message de temps en temps.",
+      "features": [
+        "Nombre limité d'analyses",
+        "Moteur de vérification complet",
+        "Publicités discrètes et identifiées"
+      ]
+    },
+    "premium": {
+      "name": "Premium",
+      "tagline": "Pour vérifier sans compter.",
+      "features": [
+        "Plus d'analyses",
+        "Historique complet",
+        "Assistant IA après chaque analyse",
+        "Sans publicité"
+      ]
+    },
+    "pro": {
+      "name": "Professionnel",
+      "tagline": "Pour les équipes et les entreprises.",
+      "features": [
+        "Plusieurs utilisateurs et rôles",
+        "Tableau de bord d'équipe",
+        "Analyses en volume",
+        "API selon la formule"
+      ]
+    }
+  },
+  "faq": [
+    {
+      "q": "Verifia peut-il me dire avec certitude qu'un message est une arnaque ?",
+      "a": "Non. Verifia donne un niveau de risque à partir d'indices vérifiables et explique son raisonnement. Un score faible ne garantit pas qu'un message est sûr : en cas de doute, contactez l'organisme par un canal officiel que vous connaissez."
+    },
+    {
+      "q": "Dois-je créer un compte ?",
+      "a": "Non, l'analyse fonctionnera sans inscription, dans une limite quotidienne. Un compte permettra de conserver votre historique."
+    },
+    {
+      "q": "Que deviennent les contenus que j'envoie ?",
+      "a": "Ils servent uniquement à votre analyse. Ils ne sont jamais revendus ni utilisés pour entraîner des systèmes externes. Sans compte, ils sont supprimés après 24 heures."
+    },
+    {
+      "q": "Puis-je envoyer une capture d'écran ?",
+      "a": "Oui : captures, photos et PDF seront acceptés, jusqu'à 10 Mo. Masquez vos informations personnelles si possible."
+    },
+    {
+      "q": "J'ai déjà payé ou donné mes codes, que faire ?",
+      "a": "Appelez immédiatement votre banque pour faire opposition, changez vos mots de passe, puis consultez notre centre de prévention pour les démarches officielles."
+    },
+    {
+      "q": "Verifia est-il disponible dans d'autres langues ?",
+      "a": "Verifia est disponible en français et en anglais. D'autres langues suivront."
+    }
+  ],
+  "howItWorks": {
+    "title": "Comment fonctionne Verifia",
+    "intro": "Verifia ne se contente pas de demander son avis à une intelligence artificielle. Il combine plusieurs méthodes et sépare clairement ce qui est observé, ce qui est vérifié et ce qui reste une hypothèse.",
+    "layersTitle": "Quatre niveaux d'information, toujours séparés",
+    "layers": [
+      {
+        "title": "Éléments observés",
+        "body": "Ce qui figure réellement dans votre contenu : liens, montants, numéros, formulations d'urgence."
+      },
+      {
+        "title": "Vérifications externes",
+        "body": "Ce que des sources publiques confirment : âge du domaine, certificat, listes de sites malveillants, base d'arnaques connues."
+      },
+      {
+        "title": "Hypothèses de l'IA",
+        "body": "Ce que l'intelligence artificielle déduit du contexte, présenté comme une hypothèse et pondéré en conséquence."
+      },
+      {
+        "title": "Conclusion",
+        "body": "Le score et les recommandations, calculés à partir des trois niveaux précédents."
+      }
+    ],
+    "scoreTitle": "Un score calculé, pas deviné",
+    "scoreBody": "Chaque indice a un poids défini à l'avance et testé sur des exemples réels. Le score de 0 à 100 est calculé par une formule documentée : l'IA repère des indices, elle ne choisit jamais la note.",
+    "levels": [
+      {
+        "range": "0 – 30",
+        "label": "Risque faible"
+      },
+      {
+        "range": "31 – 69",
+        "label": "Risque modéré"
+      },
+      {
+        "range": "70 – 100",
+        "label": "Risque élevé"
+      }
+    ],
+    "confidenceTitle": "Confiance et limites",
+    "confidenceBody": "Le niveau de confiance indique la quantité d'informations disponibles, pas la probabilité d'une fraude. Si les éléments sont insuffisants, Verifia l'indique (« Analyse insuffisante ») plutôt que d'inventer une réponse."
+  },
+  "prevention": {
+    "title": "Centre de prévention",
+    "intro": "Les bons réflexes pour éviter les arnaques, et les démarches officielles si vous en êtes victime.",
+    "reflexesTitle": "Cinq réflexes à adopter",
+    "reflexes": [
+      "Méfiez-vous de l'urgence : une banque ou une administration ne vous presse jamais de payer dans l'heure.",
+      "Ne cliquez pas sur un lien reçu par SMS ou e-mail : tapez vous-même l'adresse du site officiel.",
+      "Ne communiquez jamais un code reçu par SMS, ni vos codes bancaires, même à un « conseiller ».",
+      "Sur Leboncoin ou Vinted, restez sur la plateforme pour discuter et payer.",
+      "Ne versez jamais d'argent pour un logement avant de l'avoir visité et d'avoir vérifié le propriétaire."
+    ],
+    "victimTitle": "Vous pensez être victime ?",
+    "victimSteps": [
+      "Contactez immédiatement votre banque pour faire opposition ou bloquer un virement.",
+      "Changez les mots de passe des comptes concernés.",
+      "Conservez les preuves : captures, messages, numéros, références de paiement.",
+      "Signalez et portez plainte avec les services ci-dessous."
+    ],
+    "resourcesTitle": "Services officiels (France)",
+    "resources": [
+      {
+        "name": "17Cyber",
+        "body": "Diagnostic, conseils et mise en relation avec un policier ou un gendarme, 24 h/24.",
+        "href": "https://17cyber.gouv.fr/"
+      },
+      {
+        "name": "Info Escroqueries",
+        "body": "0 805 805 817, appel gratuit, du lundi au vendredi de 9 h à 18 h 30.",
+        "href": "tel:+33805805817"
+      },
+      {
+        "name": "Pharos",
+        "body": "Signaler un contenu illicite en ligne.",
+        "href": "https://www.internet-signalement.gouv.fr/"
+      },
+      {
+        "name": "Signal Spam",
+        "body": "Signaler un e-mail frauduleux ou indésirable.",
+        "href": "https://www.signal-spam.fr/"
+      },
+      {
+        "name": "Plainte en ligne pour escroquerie",
+        "body": "Service public : arnaques sur Internet (plateforme Thésée).",
+        "href": "https://www.service-public.fr/particuliers/vosdroits/N31138"
+      },
+      {
+        "name": "Perceval",
+        "body": "Signaler une fraude à la carte bancaire si vous avez toujours votre carte.",
+        "href": "https://www.service-public.fr/particuliers/vosdroits/R46526"
+      }
+    ],
+    "sourcesNote": "Coordonnées vérifiées en décembre 2026 sur les sites officiels."
+  },
+  "pricing": {
+    "title": "Les offres Verifia",
+    "intro": "Trois formules, pour les particuliers et les professionnels. Les prix seront annoncés au lancement ; le paiement n'est pas encore ouvert."
+  },
+  "faqPage": {
+    "title": "Questions fréquentes"
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "Le formulaire de contact ouvrira avec les comptes utilisateurs. D'ici là, aucune demande ne peut être envoyée depuis ce site.",
+    "urgent": "Si vous êtes victime d'une arnaque en cours, n'attendez pas : appelez votre banque et consultez le centre de prévention."
+  },
+  "auth": {
+    "loginTitle": "Connexion",
+    "signupTitle": "Créer un compte",
+    "unavailable": "Les comptes utilisateurs ouvriront prochainement. Vous pourrez alors conserver votre historique d'analyses.",
+    "back": "Retour à l'accueil"
+  },
+  "legal": {
+    "draft": "Brouillon : ce texte sera complété et validé avant l'ouverture publique du service.",
+    "noticeTitle": "Mentions légales",
+    "notice": [
+      "Éditeur : [à compléter : nom et forme de la structure, adresse, numéro d'immatriculation].",
+      "Directeur de la publication : [à compléter].",
+      "Hébergement : Vercel Inc. pour le site ; Supabase pour les données, en région européenne."
+    ],
+    "privacyTitle": "Politique de confidentialité",
+    "privacy": [
+      "Les contenus soumis servent uniquement à produire votre analyse.",
+      "Ils ne sont ni revendus ni utilisés pour entraîner des systèmes externes sans votre consentement.",
+      "Sans compte, une analyse est supprimée après 24 heures. Avec un compte, elle est conservée jusqu'à ce que vous la supprimiez ou supprimiez votre compte.",
+      "Vous pouvez exporter ou supprimer vos données à tout moment depuis vos paramètres.",
+      "La contribution à la base communautaire d'arnaques fera l'objet d'un consentement séparé et retirable."
+    ],
+    "termsTitle": "Conditions générales d'utilisation",
+    "terms": [
+      "Verifia fournit une aide à la décision. Le score de risque n'est pas une certitude et ne remplace pas la vérification auprès de l'organisme concerné.",
+      "Il est interdit d'utiliser le service pour soumettre des contenus illicites ou pour contourner les limites d'utilisation.",
+      "Les conditions des offres payantes seront précisées au lancement."
+    ]
+  },
+  "footer": {
+    "tagline": "Vérifiez avant de cliquer, payer ou répondre.",
+    "product": "Produit",
+    "resources": "Ressources",
+    "legal": "Informations légales",
+    "contact": "Contact",
+    "notice": "Mentions légales",
+    "privacy": "Confidentialité",
+    "terms": "Conditions générales",
+    "disclaimer": "Verifia aide à repérer les arnaques mais ne garantit pas qu'un contenu est sûr. En cas d'urgence, contactez votre banque.",
+    "rights": "Verifia"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "body": "Cette page n'existe pas ou a été déplacée.",
+    "back": "Retour à l'accueil"
+  }
+}
