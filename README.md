@@ -8,12 +8,15 @@ SaaS anti-arnaque : l'utilisateur colle un SMS, un e-mail, une annonce, un lien 
 | --- | --- | --- |
 | 1 | Analyse et architecture | Validée |
 | 2 | Fondations : design system, pages, FR/EN | Terminée |
-| 3 | Backend Supabase, comptes, RLS | À faire |
-| 4 | Moteur antifraude | À faire |
-| 5 | Assistant IA | À faire |
-| 6 | Offres et paiement | À faire |
-| 7 | Administration et communauté | À faire |
-| 8 | Tests et lancement | À faire |
+| 3 | Backend Supabase, comptes, RLS | Codée, Supabase à brancher |
+| 4 | Moteur antifraude, API d'analyse, résultat | Terminée |
+| 5 | Assistant IA | Terminée (clé Anthropic à ajouter) |
+| 6 | Offres, Stripe, espace pro, API v1 | Codée (Stripe à configurer) |
+| 7 | Signalements, modération, administration | Codée |
+| 8 | Sécurité, tests, guide de déploiement | Terminée |
+
+Pour mettre le site en ligne : voir [DEPLOIEMENT.md](DEPLOIEMENT.md).
+La documentation du projet (décisions, moteur, sécurité) est dans [docs/](docs/).
 
 ## Démarrer en local
 
@@ -27,9 +30,12 @@ npm run dev      # http://localhost:3000
 ## Commandes utiles
 
 ```bash
-npm test         # tests unitaires (Vitest)
-npm run lint     # vérification du style de code
-npm run build    # build de production
+npm test            # tests unitaires et moteur (Vitest), dont 30 exemples d'arnaques et de messages légitimes
+npm run test:db     # migrations + tests de sécurité RLS sur un PostgreSQL local
+npm run test:smoke  # vérifie les pages et l'API sur un serveur lancé (npm run build && npm start)
+npm run lint        # vérification du style de code
+npm run typecheck   # vérification des types
+npm run build       # build de production
 ```
 
 ## Organisation
@@ -37,9 +43,13 @@ npm run build    # build de production
 - `src/app/[locale]/` : les pages, en `/fr/...` et `/en/...`
 - `src/components/` : composants d'interface (`ui/` pour les briques de base)
 - `src/i18n/` : configuration des langues ; `messages/fr.json` et `messages/en.json` contiennent tous les textes
-- `src/lib/` : utilitaires (adresses du site, validation des saisies)
+- `src/engine/` : le moteur antifraude (TypeScript pur, testable seul) : détecteurs, score, vérifications, IA
+- `src/server/` : analyse, assistant, quotas et paiement côté serveur
+- `src/lib/` : utilitaires, comptes, organisations, administration, signalements
+- `src/app/api/` : `analyze`, `chat`, `billing`, `stripe/webhook`, `v1/analyze` (API publique), `org`
+- `supabase/` : migrations SQL, données de départ, tests RLS
 - `src/proxy.ts` : ajoute la langue dans l'adresse (`/faq` devient `/fr/faq`)
-- `tests/unit/` : tests automatiques
+- `tests/unit/` et `tests/engine/` : tests automatiques
 
 ## Règles du projet
 

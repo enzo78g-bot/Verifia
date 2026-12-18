@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
-import { safeNext } from "@/lib/safe-redirect";
+import { localeFrom, safeNext } from "@/lib/safe-redirect";
 
 const allowedTypes: EmailOtpType[] = ["signup", "recovery", "email", "email_change", "invite"];
 
@@ -12,7 +12,7 @@ export async function GET(request: NextRequest) {
   const tokenHash = searchParams.get("token_hash");
   const type = searchParams.get("type") as EmailOtpType | null;
   const next = safeNext(searchParams.get("next"), "/fr/account");
-  const locale = next.split("/")[1];
+  const locale = localeFrom(next.split("/")[1]);
 
   if (isSupabaseConfigured() && tokenHash && type && allowedTypes.includes(type)) {
     const supabase = await createClient();
