@@ -27,13 +27,13 @@ export const categoryOrder: { key: CategoryKey; Icon: LucideIcon; mvp: boolean }
   { key: "marketplace", Icon: ShoppingBag, mvp: true },
   { key: "housing", Icon: Home, mvp: true },
   { key: "bank", Icon: CreditCard, mvp: true },
-  { key: "holiday", Icon: Building2, mvp: false },
-  { key: "phone", Icon: PhoneCall, mvp: false },
-  { key: "contest", Icon: Gift, mvp: false },
-  { key: "investment", Icon: TrendingUp, mvp: false },
-  { key: "romance", Icon: Heart, mvp: false },
-  { key: "identity", Icon: UserX, mvp: false },
-  { key: "documents", Icon: FileWarning, mvp: false },
+  { key: "holiday", Icon: Building2, mvp: true },
+  { key: "phone", Icon: PhoneCall, mvp: true },
+  { key: "contest", Icon: Gift, mvp: true },
+  { key: "investment", Icon: TrendingUp, mvp: true },
+  { key: "romance", Icon: Heart, mvp: true },
+  { key: "identity", Icon: UserX, mvp: true },
+  { key: "documents", Icon: FileWarning, mvp: true },
 ];
 
 export function Categories({ t, soon }: { t: Dictionary["categories"]; soon: string }) {

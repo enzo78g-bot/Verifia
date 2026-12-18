@@ -1,7 +1,9 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import { FileText, Link2, MessageSquareText, Upload, X, ShieldCheck } from "lucide-react";
+import { FileText, Link2, MessageSquareText, Upload, X, ShieldCheck, LoaderCircle } from "lucide-react";
+import { AnalysisResult } from "./analysis-result";
+import type { Report } from "@/engine/types";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { cn } from "@/lib/cn";
@@ -10,18 +12,34 @@ import type { Dictionary } from "@/i18n/dictionaries";
 
 type Mode = "text" | "url" | "file";
 
+type ApiResult = { analysisId: string | null; extractedText: string | null; report: Report };
+type ApiError = keyof Dictionary["result"]["errors"] | SubmissionError;
+
 /**
- * Zone centrale de vérification.
- * engineAvailable vaut false tant que le moteur (Phase 4) n'existe pas :
- * la saisie est validée, puis un message honnête explique que l'analyse n'est pas disponible.
+ * Zone centrale de vérification : validation dans le navigateur, puis envoi à
+ * /api/analyze qui revalide tout côté serveur et renvoie le rapport réel.
  */
-export function Checker({ t, engineAvailable = false }: { t: Dictionary["checker"]; engineAvailable?: boolean }) {
+export function Checker({
+  t,
+  tr,
+  locale,
+  categoryNames,
+  renderAfterResult,
+}: {
+  t: Dictionary["checker"];
+  tr: Dictionary["result"];
+  locale: "fr" | "en";
+  categoryNames: Record<string, { title: string }>;
+  renderAfterResult?: (result: ApiResult) => React.ReactNode;
+}) {
   const [mode, setMode] = useState<Mode>("text");
   const [text, setText] = useState("");
   const [url, setUrl] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState<SubmissionError | null>(null);
-  const [unavailable, setUnavailable] = useState(false);
+  const [serverError, setServerError] = useState<ApiError | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [result, setResult] = useState<ApiResult | null>(null);
   const [dragging, setDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const textId = useId();
@@ -40,7 +58,7 @@ export function Checker({ t, engineAvailable = false }: { t: Dictionary["checker
 
   function reset() {
     setError(null);
-    setUnavailable(false);
+    setServerError(null);
   }
 
   function pickFile(next: File | null) {
@@ -49,12 +67,59 @@ export function Checker({ t, engineAvailable = false }: { t: Dictionary["checker
     if (next) setError(validateFile(next));
   }
 
-  function onSubmit(event: React.FormEvent) {
+  async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
+    if (loading) return;
     const problem = mode === "text" ? validateText(text) : mode === "url" ? validateUrl(url) : validateFile(file);
     setError(problem);
+    setServerError(null);
     if (problem) return;
-    if (!engineAvailable) setUnavailable(true);
+
+    const body = new FormData();
+    body.set("mode", mode);
+    body.set("locale", locale);
+    if (mode === "text") body.set("text", text);
+    if (mode === "url") body.set("url", url);
+    if (mode === "file" && file) body.set("file", file);
+
+    setLoading(true);
+    try {
+      const res = await fetch("/api/analyze", { method: "POST", body });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const code = data?.error as ApiError | undefined;
+        setServerError(code && (code in tr.errors || code in t.errors) ? code : "generic");
+        return;
+      }
+      setResult(data as ApiResult);
+    } catch {
+      setServerError("network");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function newAnalysis() {
+    setResult(null);
+    setText("");
+    setUrl("");
+    setFile(null);
+    reset();
+  }
+
+  if (result) {
+    return (
+      <AnalysisResult
+        report={result.report}
+        t={tr}
+        categoryNames={categoryNames}
+        extractedText={result.extractedText}
+        saved={Boolean(result.analysisId)}
+        onReset={newAnalysis}
+      >
+        {renderAfterResult?.(result)}
+      </AnalysisResult>
+    );
   }
 
   return (
@@ -202,9 +267,9 @@ export function Checker({ t, engineAvailable = false }: { t: Dictionary["checker
         </p>
       )}
 
-      {unavailable && (
-        <Notice tone="warning" title={t.unavailableTitle} className="mt-4 animate-fade-in">
-          {t.unavailableBody}
+      {serverError && (
+        <Notice tone="warning" className="mt-4 animate-fade-in">
+          {(tr.errors as Record<string, string>)[serverError] ?? (t.errors as Record<string, string>)[serverError]}
         </Notice>
       )}
 
@@ -213,8 +278,14 @@ export function Checker({ t, engineAvailable = false }: { t: Dictionary["checker
           <ShieldCheck aria-hidden className="mt-px size-4 shrink-0 text-risk-low" />
           {t.privacy}
         </p>
-        <Button type="submit" size="lg" className="shrink-0">
-          {t.submit}
+        <Button type="submit" size="lg" className="shrink-0" disabled={loading} aria-busy={loading}>
+          {loading ? (
+            <>
+              <LoaderCircle aria-hidden className="size-4 animate-spin" /> {tr.loading}
+            </>
+          ) : (
+            t.submit
+          )}
         </Button>
       </div>
     </form>

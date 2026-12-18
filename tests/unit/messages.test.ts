@@ -26,3 +26,25 @@ describe("traductions", () => {
     for (const dict of [fr, en]) for (const s of strings(dict)) expect(s.trim()).not.toBe("");
   });
 });
+
+import { SIGNALS } from "@/engine/catalog";
+import { recommend } from "@/engine/report/recommendations";
+
+describe("textes du résultat", () => {
+  it("chaque indice du catalogue a un libellé en français et en anglais", () => {
+    for (const code of Object.keys(SIGNALS)) {
+      expect(fr.result.signals).toHaveProperty(code);
+      expect(en.result.signals).toHaveProperty(code);
+    }
+  });
+  it("chaque recommandation possible a un texte", () => {
+    const all = new Set<string>(["addMoreContext"]);
+    const fakeSignals = Object.keys(SIGNALS).map((code) => ({ code, polarity: "suspicious" as const, source: "observed" as const, weight: 0.5 }));
+    for (const level of ["low", "moderate", "high"] as const)
+      for (const cat of [null, "marketplace", "housing"] as const) recommend(level, cat, fakeSignals).forEach((r) => all.add(r));
+    for (const r of all) {
+      expect(fr.result.reco).toHaveProperty(r);
+      expect(en.result.reco).toHaveProperty(r);
+    }
+  });
+});

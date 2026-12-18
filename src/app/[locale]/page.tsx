@@ -34,7 +34,7 @@ export default async function HomePage() {
             </ul>
           </div>
           <div id="verifier">
-            <Checker t={t.checker} />
+            <Checker t={t.checker} tr={t.result} locale={locale} categoryNames={t.categories} />
           </div>
         </Container>
       </section>
