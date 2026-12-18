@@ -17,7 +17,7 @@ export async function proxy(request: NextRequest) {
   const { response, userId } = await refreshSession(request, NextResponse.next({ request }));
 
   // 3. L'espace compte est réservé aux utilisateurs connectés.
-  if (!userId && pathname.startsWith(`/${first}/account`)) {
+  if (!userId && (pathname.startsWith(`/${first}/account`) || pathname.startsWith(`/${first}/admin`))) {
     const url = request.nextUrl.clone();
     url.pathname = `/${first}/login`;
     url.search = `?next=${encodeURIComponent(pathname)}`;

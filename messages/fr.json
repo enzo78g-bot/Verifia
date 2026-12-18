@@ -15,7 +15,8 @@
     "menu": "Menu",
     "close": "Fermer le menu",
     "language": "Langue",
-    "skipToContent": "Aller au contenu"
+    "skipToContent": "Aller au contenu",
+    "community": "Signalements"
   },
   "checker": {
     "title": "Que voulez-vous vérifier ?",
@@ -409,7 +410,8 @@
       "history": "Historique",
       "settings": "Paramètres",
       "billing": "Abonnement",
-      "organization": "Espace pro"
+      "organization": "Espace pro",
+      "admin": "Administration"
     },
     "welcome": "Bonjour",
     "stats": {
@@ -779,5 +781,103 @@
         "Service non configuré"
       ]
     ]
+  },
+  "community": {
+    "title": "Signalements de la communauté",
+    "intro": "Des exemples réels d'arnaques, envoyés par les utilisateurs, anonymisés puis vérifiés par notre équipe avant publication.",
+    "unavailable": "Les signalements de la communauté seront disponibles quand la base de données sera branchée.",
+    "empty": "Aucun signalement publié pour l'instant.",
+    "all": "Toutes",
+    "filter": "Filtrer par type",
+    "formTitle": "Signaler une arnaque",
+    "formIntro": "Collez le message reçu. Nous retirons automatiquement les e-mails, numéros, IBAN, adresses et noms : vérifiez l'aperçu avant d'envoyer.",
+    "textLabel": "Message reçu",
+    "categoryLabel": "Type d'arnaque",
+    "previewTitle": "Aperçu anonymisé (c'est ce qui sera relu puis publié)",
+    "consent": "J'accepte que ce texte anonymisé soit relu par la modération puis publié pour prévenir d'autres personnes.",
+    "submit": "Envoyer le signalement",
+    "done": "Merci ! Votre signalement sera relu par notre équipe avant publication.",
+    "loginNeeded": "Connectez-vous pour signaler une arnaque.",
+    "login": "Se connecter",
+    "fromResult": "Signaler à la communauté",
+    "errors": {
+      "generic": "Une erreur est survenue. Réessayez.",
+      "unavailable": "Indisponible sur ce serveur.",
+      "login": "Connectez-vous d'abord.",
+      "tooShort": "Le texte doit contenir entre 20 et 5 000 caractères.",
+      "consent": "Cochez la case pour accepter la publication.",
+      "category": "Choisissez un type d'arnaque.",
+      "rateLimited": "Vous avez atteint la limite de 10 signalements par jour."
+    },
+    "notice": "Les signalements publiés sont des témoignages anonymisés. Ils ne prouvent pas, à eux seuls, qu'une entreprise ou une personne est frauduleuse."
+  },
+  "admin": {
+    "title": "Administration",
+    "nav": {
+      "dashboard": "Tableau de bord",
+      "moderation": "Modération",
+      "users": "Utilisateurs",
+      "catalog": "Catégories et indicateurs",
+      "audit": "Journal"
+    },
+    "unavailable": "L'administration nécessite la base de données, qui n'est pas encore branchée.",
+    "stats": {
+      "users": "Comptes",
+      "analyses7d": "Analyses (7 jours)",
+      "analyses30d": "Analyses (30 jours)",
+      "pending": "Signalements à modérer",
+      "premium": "Abonnés Premium",
+      "pro": "Organisations Pro",
+      "aiCost": "Coût IA estimé (30 jours)",
+      "tokens": "Jetons IA (entrée / sortie)",
+      "byLevel": "Répartition par niveau de risque",
+      "byCategory": "Types d'arnaques les plus fréquents",
+      "insufficient": "Insuffisante"
+    },
+    "moderation": {
+      "empty": "Aucun signalement en attente.",
+      "edit": "Texte (corrigez l'anonymisation si besoin)",
+      "reason": "Motif (facultatif, interne)",
+      "addIndicators": "Ajouter les domaines de ce message à la base des arnaques connues",
+      "approve": "Publier",
+      "reject": "Refuser"
+    },
+    "users": {
+      "email": "E-mail",
+      "created": "Inscription",
+      "role": "Rôle",
+      "confirmed": "Confirmé",
+      "save": "Enregistrer",
+      "self": "Vous",
+      "roles": {
+        "user": "Utilisateur",
+        "moderator": "Modérateur",
+        "admin": "Administrateur"
+      },
+      "adminOnly": "Seuls les administrateurs peuvent changer les rôles."
+    },
+    "catalog": {
+      "categories": "Catégories d'arnaques",
+      "active": "Active",
+      "inactive": "Désactivée",
+      "enable": "Activer",
+      "disable": "Désactiver",
+      "indicators": "Base des arnaques connues",
+      "addDomain": "Ajouter un domaine frauduleux confirmé",
+      "domain": "Nom de domaine",
+      "add": "Ajouter",
+      "remove": "Supprimer",
+      "hashed": "valeur hachée",
+      "source": "source",
+      "empty": "Aucun indicateur."
+    },
+    "audit": {
+      "empty": "Journal vide.",
+      "actor": "Auteur",
+      "action": "Action",
+      "target": "Cible",
+      "date": "Date",
+      "system": "système"
+    }
   }
 }

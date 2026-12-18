@@ -1,4 +1,7 @@
+import { Suspense } from "react";
 import Link from "next/link";
+import { getSessionUser } from "@/lib/account/data";
+import { getAppRole } from "@/lib/admin/auth";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { Container } from "@/components/ui/container";
 
@@ -19,8 +22,22 @@ export default async function AccountLayout({ children }: LayoutProps<"/[locale]
             {item.label}
           </Link>
         ))}
+        <Suspense fallback={null}>
+          <AdminLink locale={locale} label={t.account.nav.admin} />
+        </Suspense>
       </nav>
       <div className="py-8">{children}</div>
     </Container>
+  );
+}
+
+/** Lien vers l'administration, affiché seulement aux modérateurs et administrateurs. */
+async function AdminLink({ locale, label }: { locale: string; label: string }) {
+  const user = await getSessionUser();
+  if (!user || (await getAppRole(user.id)) === "user") return null;
+  return (
+    <Link href={`/${locale}/admin`} className="whitespace-nowrap border-b-2 border-transparent px-4 py-3 text-sm font-medium text-brand-700 hover:border-line">
+      {label}
+    </Link>
   );
 }

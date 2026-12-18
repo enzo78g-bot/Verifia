@@ -20,6 +20,7 @@ export async function Footer() {
       title: t.footer.resources,
       links: [
         { key: "prevention", label: t.nav.prevention },
+        { key: "community", label: t.nav.community },
         { key: "faq", label: t.nav.faq },
         { key: "contact", label: t.footer.contact },
       ],

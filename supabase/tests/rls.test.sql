@@ -117,4 +117,26 @@ select pg_temp.expect('admin voit tous les profils', (select count(*) from publi
 select pg_temp.expect('admin lit le journal', (select count(*) from public.audit_logs), 1);
 reset role;
 
+-- ===== Quotas (Phase 4) =====
+select pg_temp.expect('compteur : 1er appel', public.increment_usage('user:test', 'analyses'), 1);
+select pg_temp.expect('compteur : 2e appel', public.increment_usage('user:test', 'analyses'), 2);
+select pg_temp.expect('compteur assistant séparé', public.increment_usage('user:test', 'chat_messages'), 1);
+set role authenticated;
+set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000a';
+select pg_temp.expect_error('un utilisateur ne peut pas gonfler ou remettre ses compteurs', $$select public.increment_usage('user:x', 'analyses')$$);
+select pg_temp.expect_error('Alice ne peut pas publier elle-même son signalement',
+  $$insert into public.community_reports (author_id, category_code, anonymized_text, status) values ('00000000-0000-0000-0000-00000000000a', 'sms', 'Votre colis est bloqué, payez les frais ici.', 'approved')$$);
+insert into public.community_reports (author_id, category_code, anonymized_text) values ('00000000-0000-0000-0000-00000000000a', 'sms', 'Votre colis est bloqué, payez les frais ici.');
+select pg_temp.expect_error('Alice ne peut pas approuver son propre signalement',
+  $$update public.community_reports set status = 'approved' where author_id = '00000000-0000-0000-0000-00000000000a'$$);
+reset role;
+set role authenticated;
+set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000b';
+update public.community_reports set status = 'approved';
+reset role;
+select pg_temp.expect('Bob ne peut pas toucher au signalement d''Alice', (select count(*) from public.community_reports where status = 'pending'), 1);
+set role anon;
+select pg_temp.expect('un visiteur ne voit pas les signalements en attente', (select count(*) from public.community_reports), 0);
+reset role;
+
 \echo 'Tous les tests RLS sont passés.'

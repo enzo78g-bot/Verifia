@@ -15,7 +15,8 @@
     "menu": "Menu",
     "close": "Close menu",
     "language": "Language",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "community": "Reports"
   },
   "checker": {
     "title": "What do you want to check?",
@@ -409,7 +410,8 @@
       "history": "History",
       "settings": "Settings",
       "billing": "Subscription",
-      "organization": "Pro space"
+      "organization": "Pro space",
+      "admin": "Administration"
     },
     "welcome": "Hello",
     "stats": {
@@ -779,5 +781,103 @@
         "Service not configured"
       ]
     ]
+  },
+  "community": {
+    "title": "Community reports",
+    "intro": "Real scam examples sent by users, anonymised and then checked by our team before publication.",
+    "unavailable": "Community reports will be available once the database is connected.",
+    "empty": "No report published yet.",
+    "all": "All",
+    "filter": "Filter by type",
+    "formTitle": "Report a scam",
+    "formIntro": "Paste the message you received. We automatically remove emails, numbers, IBANs, addresses and names: check the preview before sending.",
+    "textLabel": "Message received",
+    "categoryLabel": "Scam type",
+    "previewTitle": "Anonymised preview (this is what will be reviewed and published)",
+    "consent": "I agree that this anonymised text is reviewed by moderators and then published to warn other people.",
+    "submit": "Send report",
+    "done": "Thank you! Your report will be reviewed by our team before publication.",
+    "loginNeeded": "Log in to report a scam.",
+    "login": "Log in",
+    "fromResult": "Report to the community",
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "unavailable": "Not available on this server.",
+      "login": "Please log in first.",
+      "tooShort": "The text must be between 20 and 5,000 characters.",
+      "consent": "Tick the box to accept publication.",
+      "category": "Choose a scam type.",
+      "rateLimited": "You have reached the limit of 10 reports per day."
+    },
+    "notice": "Published reports are anonymised testimonies. On their own, they do not prove that a company or person is fraudulent."
+  },
+  "admin": {
+    "title": "Administration",
+    "nav": {
+      "dashboard": "Dashboard",
+      "moderation": "Moderation",
+      "users": "Users",
+      "catalog": "Categories and indicators",
+      "audit": "Audit log"
+    },
+    "unavailable": "Administration needs the database, which is not connected yet.",
+    "stats": {
+      "users": "Accounts",
+      "analyses7d": "Analyses (7 days)",
+      "analyses30d": "Analyses (30 days)",
+      "pending": "Reports to moderate",
+      "premium": "Premium subscribers",
+      "pro": "Pro organisations",
+      "aiCost": "Estimated AI cost (30 days)",
+      "tokens": "AI tokens (input / output)",
+      "byLevel": "Breakdown by risk level",
+      "byCategory": "Most frequent scam types",
+      "insufficient": "Insufficient"
+    },
+    "moderation": {
+      "empty": "No pending report.",
+      "edit": "Text (fix the anonymisation if needed)",
+      "reason": "Reason (optional, internal)",
+      "addIndicators": "Add this message's domains to the known-scam database",
+      "approve": "Publish",
+      "reject": "Reject"
+    },
+    "users": {
+      "email": "Email",
+      "created": "Signed up",
+      "role": "Role",
+      "confirmed": "Confirmed",
+      "save": "Save",
+      "self": "You",
+      "roles": {
+        "user": "User",
+        "moderator": "Moderator",
+        "admin": "Admin"
+      },
+      "adminOnly": "Only admins can change roles."
+    },
+    "catalog": {
+      "categories": "Scam categories",
+      "active": "Active",
+      "inactive": "Disabled",
+      "enable": "Enable",
+      "disable": "Disable",
+      "indicators": "Known-scam database",
+      "addDomain": "Add a confirmed fraudulent domain",
+      "domain": "Domain name",
+      "add": "Add",
+      "remove": "Delete",
+      "hashed": "hashed value",
+      "source": "source",
+      "empty": "No indicator."
+    },
+    "audit": {
+      "empty": "Empty log.",
+      "actor": "Actor",
+      "action": "Action",
+      "target": "Target",
+      "date": "Date",
+      "system": "system"
+    }
   }
 }

@@ -14,6 +14,7 @@ export async function Header() {
     { href: href(locale, "check"), label: t.nav.check },
     { href: href(locale, "howItWorks"), label: t.nav.howItWorks },
     { href: href(locale, "prevention"), label: t.nav.prevention },
+    { href: href(locale, "community"), label: t.nav.community },
     { href: href(locale, "pricing"), label: t.nav.pricing },
     { href: href(locale, "faq"), label: t.nav.faq },
   ];

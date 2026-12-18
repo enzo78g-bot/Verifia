@@ -34,7 +34,7 @@ export default async function HomePage() {
             </ul>
           </div>
           <div id="verifier">
-            <Checker t={t.checker} tr={t.result} locale={locale} categoryNames={t.categories} ta={t.assistant} pricingHref={href(locale, "pricing")} assistantEnabled={Boolean(process.env.ANTHROPIC_API_KEY)} />
+            <Checker t={t.checker} tr={t.result} locale={locale} categoryNames={t.categories} ta={t.assistant} pricingHref={href(locale, "pricing")} assistantEnabled={Boolean(process.env.ANTHROPIC_API_KEY)} communityHref={href(locale, "community")} communityLabel={t.community.fromResult} />
           </div>
         </Container>
       </section>

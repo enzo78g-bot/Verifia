@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import { FileText, Link2, MessageSquareText, Upload, X, ShieldCheck, LoaderCircle } from "lucide-react";
+import { FileText, Link2, MessageSquareText, Upload, X, ShieldCheck, LoaderCircle, Megaphone } from "lucide-react";
 import { AnalysisResult } from "./analysis-result";
 import { AssistantChat } from "./assistant-chat";
 import type { Report } from "@/engine/types";
@@ -28,6 +28,8 @@ export function Checker({
   ta,
   pricingHref,
   assistantEnabled,
+  communityHref,
+  communityLabel,
 }: {
   t: Dictionary["checker"];
   tr: Dictionary["result"];
@@ -36,6 +38,8 @@ export function Checker({
   categoryNames: Record<string, { title: string }>;
   pricingHref: string;
   assistantEnabled: boolean;
+  communityHref: string;
+  communityLabel: string;
 }) {
   const [mode, setMode] = useState<Mode>("text");
   const [text, setText] = useState("");
@@ -122,6 +126,22 @@ export function Checker({
         saved={Boolean(result.analysisId)}
         onReset={newAnalysis}
       >
+        {result.report.status === "completed" && result.report.level !== "low" && (
+          <div className="mt-6">
+            <Button
+              variant="secondary"
+              onClick={() => {
+                sessionStorage.setItem(
+                  "vf_report_draft",
+                  JSON.stringify({ text: (result.extractedText ?? (mode === "url" ? url : text)).slice(0, 5000), category: result.report.category ?? "" }),
+                );
+                window.location.href = communityHref;
+              }}
+            >
+              <Megaphone aria-hidden className="size-4" /> {communityLabel}
+            </Button>
+          </div>
+        )}
         {result.report.status === "completed" && !assistantEnabled && (
           <Notice className="mt-6">{ta.disabled}</Notice>
         )}
