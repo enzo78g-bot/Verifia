@@ -160,8 +160,9 @@
       "features": [
         "Nombre limité d'analyses",
         "Moteur de vérification complet",
-        "Publicités discrètes et identifiées"
-      ]
+        "Sans compte ni carte bancaire"
+      ],
+      "cta": "Commencer gratuitement"
     },
     "premium": {
       "name": "Premium",
@@ -170,7 +171,7 @@
         "Plus d'analyses",
         "Historique complet",
         "Assistant IA après chaque analyse",
-        "Sans publicité"
+        "Gestion et résiliation en ligne"
       ]
     },
     "pro": {
@@ -182,7 +183,9 @@
         "Analyses en volume",
         "API selon la formule"
       ]
-    }
+    },
+    "subscribe": "S'abonner",
+    "perMonth": "/ mois"
   },
   "faq": [
     {
@@ -306,7 +309,7 @@
   },
   "pricing": {
     "title": "Les offres Verifia",
-    "intro": "Trois formules, pour les particuliers et les professionnels. Les prix seront annoncés au lancement ; le paiement n'est pas encore ouvert."
+    "intro": "Trois formules, pour les particuliers et les professionnels. Le paiement est géré par Stripe et vous pouvez résilier à tout moment."
   },
   "faqPage": {
     "title": "Questions fréquentes"
@@ -391,7 +394,8 @@
     "privacy": "Confidentialité",
     "terms": "Conditions générales",
     "disclaimer": "Verifia aide à repérer les arnaques mais ne garantit pas qu'un contenu est sûr. En cas d'urgence, contactez votre banque.",
-    "rights": "Verifia"
+    "rights": "Verifia",
+    "developers": "API"
   },
   "notFound": {
     "title": "Page introuvable",
@@ -403,7 +407,9 @@
     "nav": {
       "dashboard": "Tableau de bord",
       "history": "Historique",
-      "settings": "Paramètres"
+      "settings": "Paramètres",
+      "billing": "Abonnement",
+      "organization": "Espace pro"
     },
     "welcome": "Bonjour",
     "stats": {
@@ -640,5 +646,138 @@
     },
     "seePlans": "Voir les offres",
     "disabled": "L'assistant n'est pas encore activé sur ce serveur."
+  },
+  "billing": {
+    "title": "Abonnement",
+    "currentPlan": "Votre offre actuelle",
+    "planNames": {
+      "free": "Gratuit",
+      "premium": "Premium",
+      "pro": "Professionnel"
+    },
+    "viaOrg": "Incluse grâce à votre organisation",
+    "status": "Statut",
+    "renews": "Prochaine échéance",
+    "usageTitle": "Utilisation",
+    "analysesToday": "Analyses aujourd'hui",
+    "chatMonth": "Messages d'assistant ce mois-ci",
+    "unlimited": "illimité",
+    "manage": "Gérer mon abonnement",
+    "manageHint": "Factures, moyen de paiement et résiliation se gèrent sur la page sécurisée de Stripe.",
+    "subscribePremium": "Passer à Premium",
+    "subscribeProHint": "L'offre Professionnel se souscrit depuis votre organisation.",
+    "goOrg": "Créer ou gérer une organisation",
+    "unavailable": "Le paiement n'est pas encore ouvert : aucun abonnement ne peut être souscrit pour l'instant. Aucun paiement n'est simulé.",
+    "success": "Merci ! Votre paiement est en cours de confirmation par Stripe. Votre offre sera mise à jour dans quelques instants.",
+    "redirecting": "Redirection vers Stripe…",
+    "perMonth": "par mois",
+    "perYear": "par an",
+    "errors": {
+      "billingUnavailable": "Le paiement n'est pas disponible pour le moment.",
+      "loginRequired": "Connectez-vous pour vous abonner.",
+      "alreadySubscribed": "Vous avez déjà un abonnement actif.",
+      "orgRequired": "Choisissez une organisation.",
+      "forbidden": "Seuls les propriétaires et administrateurs peuvent gérer l'abonnement.",
+      "noSubscription": "Aucun abonnement trouvé.",
+      "generic": "Une erreur est survenue. Réessayez."
+    }
+  },
+  "org": {
+    "title": "Espace professionnel",
+    "intro": "Créez une organisation pour partager les analyses avec votre équipe, gérer les rôles et utiliser l'API.",
+    "unavailable": "L'espace professionnel nécessite la base de données, qui n'est pas encore branchée sur ce serveur.",
+    "none": "Vous ne faites partie d'aucune organisation.",
+    "createTitle": "Créer une organisation",
+    "nameLabel": "Nom de l'organisation",
+    "create": "Créer",
+    "roles": {
+      "owner": "Propriétaire",
+      "admin": "Administrateur",
+      "analyst": "Analyste",
+      "viewer": "Lecteur"
+    },
+    "roleHelp": "Administrateur : gère l'équipe et les clés API. Analyste : lance des analyses. Lecteur : consulte les analyses.",
+    "yourRole": "Votre rôle",
+    "proActive": "Offre Professionnel active",
+    "proInactive": "Offre Professionnel inactive : invitations, tableau de bord d'équipe et API sont réservés à l'offre Pro.",
+    "subscribePro": "Souscrire l'offre Professionnel",
+    "manageBilling": "Gérer la facturation",
+    "statsTitle": "Tableau de bord (30 derniers jours)",
+    "statsAnalyses": "Analyses de l'équipe",
+    "statsHigh": "Risques élevés détectés",
+    "membersTitle": "Membres",
+    "changeRole": "Changer le rôle",
+    "remove": "Retirer",
+    "leave": "Quitter",
+    "inviteTitle": "Inviter une personne",
+    "emailLabel": "Adresse e-mail",
+    "roleLabel": "Rôle",
+    "invite": "Créer l'invitation",
+    "inviteLink": "Invitation créée. Copiez ce lien et envoyez-le à la personne : il n'est affiché qu'une fois et expire dans 7 jours. Elle devra se connecter avec cette adresse e-mail.",
+    "pendingTitle": "Invitations en attente",
+    "expires": "expire le",
+    "revoke": "Annuler",
+    "keysTitle": "Clés API",
+    "keysIntro": "Utilisez l'API pour analyser des contenus depuis vos outils.",
+    "keyName": "Nom de la clé",
+    "createKey": "Créer une clé",
+    "keyCreated": "Voici votre clé. Copiez-la maintenant : elle ne sera plus jamais affichée.",
+    "noKeys": "Aucune clé active.",
+    "lastUsed": "dernière utilisation",
+    "never": "jamais",
+    "revokeKey": "Révoquer",
+    "docs": "Documentation de l'API",
+    "copy": "Copier",
+    "copied": "Copié",
+    "invite_accepted": "Bienvenue dans l'organisation !",
+    "invite_invalid": "Ce lien d'invitation n'est pas valide ou a expiré.",
+    "invite_wrongEmail": "Cette invitation a été envoyée à une autre adresse e-mail. Connectez-vous avec la bonne adresse.",
+    "errors": {
+      "generic": "Une erreur est survenue. Réessayez.",
+      "unavailable": "Fonction indisponible sur ce serveur.",
+      "forbidden": "Action réservée aux propriétaires et administrateurs.",
+      "nameInvalid": "Le nom doit contenir entre 2 et 120 caractères.",
+      "emailInvalid": "Adresse e-mail non valide.",
+      "tooManyOrgs": "Vous possédez déjà 3 organisations.",
+      "proRequired": "Cette fonction nécessite l'offre Professionnel.",
+      "seatsFull": "Le nombre maximal de membres est atteint.",
+      "alreadyMember": "Cette personne fait déjà partie de l'organisation.",
+      "keyName": "Donnez un nom à la clé (80 caractères maximum)."
+    }
+  },
+  "developers": {
+    "title": "API Verifia",
+    "intro": "Analysez des messages et des liens depuis vos propres outils. L'API est incluse dans l'offre Professionnel.",
+    "authTitle": "Authentification",
+    "authBody": "Créez une clé dans votre espace professionnel, puis envoyez-la dans l'en-tête Authorization. Ne mettez jamais la clé dans une application web ou mobile publique : appelez l'API depuis votre serveur.",
+    "requestTitle": "Analyser un contenu",
+    "requestBody": "Envoyez soit un texte (20 à 10 000 caractères), soit une adresse web. Le champ store (vrai par défaut) enregistre l'analyse dans l'historique de votre organisation.",
+    "responseTitle": "Réponse",
+    "responseBody": "Le score (0 à 100) est calculé par une formule documentée à partir des indices. La fiabilité mesure la solidité de l'analyse, pas la probabilité de fraude. Les limites indiquent les vérifications qui n'ont pas pu être faites.",
+    "errorsTitle": "Erreurs",
+    "limitsTitle": "Limites",
+    "limitsBody": "60 requêtes par minute et par clé. Les clés révoquées sont refusées immédiatement.",
+    "errorRows": [
+      [
+        "400 bad_request",
+        "Corps JSON invalide ou contenu trop court ou trop long"
+      ],
+      [
+        "401 unauthorized",
+        "Clé absente, invalide ou révoquée"
+      ],
+      [
+        "402 plan_required",
+        "Aucun abonnement Professionnel actif"
+      ],
+      [
+        "429 rate_limited",
+        "Trop de requêtes, voir l'en-tête retry-after"
+      ],
+      [
+        "503 unavailable",
+        "Service non configuré"
+      ]
+    ]
   }
 }

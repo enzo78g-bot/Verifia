@@ -4,7 +4,7 @@ import { rateLimit } from "@/lib/rate-limit";
 import { ANON_DAILY_ANALYSES, getUserPlan } from "./plans";
 
 export type QuotaKind = "analyses" | "chat_messages";
-export type Quota = { ok: boolean; limit: number | null; used: number; consume: () => Promise<void> };
+export type Quota = { ok: boolean; limit: number | null; used: number; orgId: string | null; consume: () => Promise<void> };
 
 /**
  * Vérifie le quota avant le travail, puis le consomme après un succès.
@@ -29,7 +29,7 @@ export async function checkQuota(args: { userId: string | null; anonKey: string;
   const windowSeconds = args.kind === "analyses" ? 86_400 : 31 * 86_400;
   const admin = createAdminClient();
 
-  if (limit === 0) return { ok: false, limit, used: 0, consume: async () => {} };
+  if (limit === 0) return { ok: false, limit, used: 0, orgId: plan?.orgId ?? null, consume: async () => {} };
 
   let used = 0;
   if (admin) {
@@ -41,6 +41,7 @@ export async function checkQuota(args: { userId: string | null; anonKey: string;
       ok,
       limit,
       used,
+      orgId: plan?.orgId ?? null,
       consume: async () => {
         await admin.rpc("increment_usage", { p_subject: subject, p_kind: args.kind, p_user_id: args.userId });
       },
@@ -48,7 +49,7 @@ export async function checkQuota(args: { userId: string | null; anonKey: string;
   }
 
   // Sans base : chaque tentative compte (Upstash si configuré, sinon mémoire).
-  if (limit === null) return { ok: true, limit, used, consume: async () => {} };
+  if (limit === null) return { ok: true, limit, used, orgId: plan?.orgId ?? null, consume: async () => {} };
   const state = await rateLimit(`quota:${args.kind}:${subject}`, limit, windowSeconds);
-  return { ok: state.ok, limit, used: limit - state.remaining, consume: async () => {} };
+  return { ok: state.ok, limit, used: limit - state.remaining, orgId: plan?.orgId ?? null, consume: async () => {} };
 }

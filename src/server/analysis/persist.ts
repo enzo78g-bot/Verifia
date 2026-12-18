@@ -11,6 +11,7 @@ import { sha256 } from "@/lib/hash";
 export async function persistAnalysis(args: {
   report: Report;
   userId: string | null;
+  orgId?: string | null;
   anonId: string | null;
   inputType: "text" | "url" | "image" | "pdf";
   locale: "fr" | "en";
@@ -27,6 +28,7 @@ export async function persistAnalysis(args: {
     .from("analyses")
     .insert({
       user_id: args.userId,
+      org_id: args.userId ? (args.orgId ?? null) : null,
       anon_session_hash: anonymous ? sha256(`anon:${args.anonId}`) : null,
       input_type: args.inputType,
       category_code: report.category,

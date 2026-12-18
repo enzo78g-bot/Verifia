@@ -14,6 +14,7 @@ export const routes = {
   notice: "/legal-notice",
   privacy: "/privacy",
   terms: "/terms",
+  developers: "/developers",
 } as const;
 
 export type RouteKey = keyof typeof routes;

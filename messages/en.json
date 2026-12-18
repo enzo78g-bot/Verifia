@@ -160,8 +160,9 @@
       "features": [
         "Limited number of analyses",
         "Full verification engine",
-        "Discreet, clearly labelled ads"
-      ]
+        "No account or card needed"
+      ],
+      "cta": "Start for free"
     },
     "premium": {
       "name": "Premium",
@@ -170,7 +171,7 @@
         "More analyses",
         "Full history",
         "AI assistant after each analysis",
-        "No ads"
+        "Manage and cancel online"
       ]
     },
     "pro": {
@@ -182,7 +183,9 @@
         "Bulk analyses",
         "API depending on the plan"
       ]
-    }
+    },
+    "subscribe": "Subscribe",
+    "perMonth": "/ month"
   },
   "faq": [
     {
@@ -306,7 +309,7 @@
   },
   "pricing": {
     "title": "Verifia plans",
-    "intro": "Three plans, for individuals and businesses. Prices will be announced at launch; payment is not open yet."
+    "intro": "Three plans, for individuals and professionals. Payments are handled by Stripe and you can cancel at any time."
   },
   "faqPage": {
     "title": "Frequently asked questions"
@@ -391,7 +394,8 @@
     "privacy": "Privacy",
     "terms": "Terms of use",
     "disclaimer": "Verifia helps spot scams but does not guarantee that content is safe. In an emergency, contact your bank.",
-    "rights": "Verifia"
+    "rights": "Verifia",
+    "developers": "API"
   },
   "notFound": {
     "title": "Page not found",
@@ -403,7 +407,9 @@
     "nav": {
       "dashboard": "Dashboard",
       "history": "History",
-      "settings": "Settings"
+      "settings": "Settings",
+      "billing": "Subscription",
+      "organization": "Pro space"
     },
     "welcome": "Hello",
     "stats": {
@@ -640,5 +646,138 @@
     },
     "seePlans": "See plans",
     "disabled": "The assistant is not enabled on this server yet."
+  },
+  "billing": {
+    "title": "Subscription",
+    "currentPlan": "Your current plan",
+    "planNames": {
+      "free": "Free",
+      "premium": "Premium",
+      "pro": "Professional"
+    },
+    "viaOrg": "Included through your organisation",
+    "status": "Status",
+    "renews": "Next billing date",
+    "usageTitle": "Usage",
+    "analysesToday": "Analyses today",
+    "chatMonth": "Assistant messages this month",
+    "unlimited": "unlimited",
+    "manage": "Manage my subscription",
+    "manageHint": "Invoices, payment method and cancellation are handled on Stripe's secure page.",
+    "subscribePremium": "Upgrade to Premium",
+    "subscribeProHint": "The Professional plan is subscribed from your organisation.",
+    "goOrg": "Create or manage an organisation",
+    "unavailable": "Payments are not open yet: no subscription can be purchased for now. No payment is ever simulated.",
+    "success": "Thank you! Stripe is confirming your payment. Your plan will update in a few moments.",
+    "redirecting": "Redirecting to Stripe…",
+    "perMonth": "per month",
+    "perYear": "per year",
+    "errors": {
+      "billingUnavailable": "Payments are not available right now.",
+      "loginRequired": "Log in to subscribe.",
+      "alreadySubscribed": "You already have an active subscription.",
+      "orgRequired": "Choose an organisation.",
+      "forbidden": "Only owners and admins can manage the subscription.",
+      "noSubscription": "No subscription found.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "org": {
+    "title": "Professional space",
+    "intro": "Create an organisation to share analyses with your team, manage roles and use the API.",
+    "unavailable": "The professional space needs the database, which is not connected on this server yet.",
+    "none": "You are not part of any organisation.",
+    "createTitle": "Create an organisation",
+    "nameLabel": "Organisation name",
+    "create": "Create",
+    "roles": {
+      "owner": "Owner",
+      "admin": "Admin",
+      "analyst": "Analyst",
+      "viewer": "Viewer"
+    },
+    "roleHelp": "Admin: manages the team and API keys. Analyst: runs analyses. Viewer: reads analyses.",
+    "yourRole": "Your role",
+    "proActive": "Professional plan active",
+    "proInactive": "Professional plan inactive: invitations, team dashboard and API require the Pro plan.",
+    "subscribePro": "Subscribe to Professional",
+    "manageBilling": "Manage billing",
+    "statsTitle": "Dashboard (last 30 days)",
+    "statsAnalyses": "Team analyses",
+    "statsHigh": "High risks detected",
+    "membersTitle": "Members",
+    "changeRole": "Change role",
+    "remove": "Remove",
+    "leave": "Leave",
+    "inviteTitle": "Invite someone",
+    "emailLabel": "Email address",
+    "roleLabel": "Role",
+    "invite": "Create invitation",
+    "inviteLink": "Invitation created. Copy this link and send it to the person: it is shown only once and expires in 7 days. They must log in with this email address.",
+    "pendingTitle": "Pending invitations",
+    "expires": "expires on",
+    "revoke": "Cancel",
+    "keysTitle": "API keys",
+    "keysIntro": "Use the API to analyse content from your own tools.",
+    "keyName": "Key name",
+    "createKey": "Create a key",
+    "keyCreated": "Here is your key. Copy it now: it will never be shown again.",
+    "noKeys": "No active key.",
+    "lastUsed": "last used",
+    "never": "never",
+    "revokeKey": "Revoke",
+    "docs": "API documentation",
+    "copy": "Copy",
+    "copied": "Copied",
+    "invite_accepted": "Welcome to the organisation!",
+    "invite_invalid": "This invitation link is invalid or has expired.",
+    "invite_wrongEmail": "This invitation was sent to another email address. Log in with the right address.",
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "unavailable": "Not available on this server.",
+      "forbidden": "Only owners and admins can do this.",
+      "nameInvalid": "The name must be 2 to 120 characters.",
+      "emailInvalid": "Invalid email address.",
+      "tooManyOrgs": "You already own 3 organisations.",
+      "proRequired": "This requires the Professional plan.",
+      "seatsFull": "The maximum number of members has been reached.",
+      "alreadyMember": "This person is already a member.",
+      "keyName": "Give the key a name (80 characters max)."
+    }
+  },
+  "developers": {
+    "title": "Verifia API",
+    "intro": "Analyse messages and links from your own tools. The API is included in the Professional plan.",
+    "authTitle": "Authentication",
+    "authBody": "Create a key in your professional space, then send it in the Authorization header. Never put the key in a public web or mobile app: call the API from your server.",
+    "requestTitle": "Analyse content",
+    "requestBody": "Send either a text (20 to 10,000 characters) or a web address. The store field (true by default) saves the analysis to your organisation's history.",
+    "responseTitle": "Response",
+    "responseBody": "The score (0 to 100) is computed by a documented formula from the signals. Reliability measures how solid the analysis is, not the probability of fraud. Limitations list the checks that could not be performed.",
+    "errorsTitle": "Errors",
+    "limitsTitle": "Limits",
+    "limitsBody": "60 requests per minute per key. Revoked keys are rejected immediately.",
+    "errorRows": [
+      [
+        "400 bad_request",
+        "Invalid JSON body, or content too short or too long"
+      ],
+      [
+        "401 unauthorized",
+        "Missing, invalid or revoked key"
+      ],
+      [
+        "402 plan_required",
+        "No active Professional subscription"
+      ],
+      [
+        "429 rate_limited",
+        "Too many requests, see the retry-after header"
+      ],
+      [
+        "503 unavailable",
+        "Service not configured"
+      ]
+    ]
   }
 }

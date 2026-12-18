@@ -96,6 +96,7 @@ export async function POST(request: NextRequest) {
   const analysisId = await persistAnalysis({
     report,
     userId: user?.id ?? null,
+    orgId: quota.orgId,
     anonId,
     inputType,
     locale,

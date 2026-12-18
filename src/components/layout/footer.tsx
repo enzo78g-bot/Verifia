@@ -13,6 +13,7 @@ export async function Footer() {
         { key: "check", label: t.nav.check },
         { key: "howItWorks", label: t.nav.howItWorks },
         { key: "pricing", label: t.nav.pricing },
+        { key: "developers", label: t.footer.developers },
       ],
     },
     {

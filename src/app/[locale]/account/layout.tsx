@@ -7,6 +7,8 @@ export default async function AccountLayout({ children }: LayoutProps<"/[locale]
   const items = [
     { href: `/${locale}/account`, label: t.account.nav.dashboard },
     { href: `/${locale}/account/history`, label: t.account.nav.history },
+    { href: `/${locale}/account/billing`, label: t.account.nav.billing },
+    { href: `/${locale}/account/organization`, label: t.account.nav.organization },
     { href: `/${locale}/account/settings`, label: t.account.nav.settings },
   ];
   return (

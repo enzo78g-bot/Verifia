@@ -15,3 +15,13 @@ describe("pickLocale", () => {
     expect(pickLocale("en;q=0,fr;q=0.1")).toBe("fr");
   });
 });
+
+import { safeNext as safeNext2 } from "@/lib/safe-redirect";
+describe("safeNext : invitations", () => {
+  it("accepte le lien d'invitation interne", () => {
+    expect(safeNext2("/api/org/invitations/accept?token=abc&locale=fr", "/fr")).toBe("/api/org/invitations/accept?token=abc&locale=fr");
+  });
+  it("refuse les autres routes d'API", () => {
+    expect(safeNext2("/api/account/export", "/fr")).toBe("/fr");
+  });
+});
