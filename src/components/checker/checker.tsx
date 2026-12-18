@@ -3,6 +3,7 @@
 import { useId, useRef, useState } from "react";
 import { FileText, Link2, MessageSquareText, Upload, X, ShieldCheck, LoaderCircle } from "lucide-react";
 import { AnalysisResult } from "./analysis-result";
+import { AssistantChat } from "./assistant-chat";
 import type { Report } from "@/engine/types";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
@@ -24,13 +25,17 @@ export function Checker({
   tr,
   locale,
   categoryNames,
-  renderAfterResult,
+  ta,
+  pricingHref,
+  assistantEnabled,
 }: {
   t: Dictionary["checker"];
   tr: Dictionary["result"];
+  ta: Dictionary["assistant"];
   locale: "fr" | "en";
   categoryNames: Record<string, { title: string }>;
-  renderAfterResult?: (result: ApiResult) => React.ReactNode;
+  pricingHref: string;
+  assistantEnabled: boolean;
 }) {
   const [mode, setMode] = useState<Mode>("text");
   const [text, setText] = useState("");
@@ -117,7 +122,19 @@ export function Checker({
         saved={Boolean(result.analysisId)}
         onReset={newAnalysis}
       >
-        {renderAfterResult?.(result)}
+        {result.report.status === "completed" && !assistantEnabled && (
+          <Notice className="mt-6">{ta.disabled}</Notice>
+        )}
+        {result.report.status === "completed" && assistantEnabled && (
+          <AssistantChat
+            t={ta}
+            locale={locale}
+            analysisId={result.analysisId}
+            report={result.report}
+            analyzedText={result.extractedText ?? (mode === "url" ? url : text)}
+            pricingHref={pricingHref}
+          />
+        )}
       </AnalysisResult>
     );
   }

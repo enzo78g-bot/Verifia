@@ -545,7 +545,8 @@
       "ifPaidCallBank": "If you already paid or shared information, call your bank right away and visit 17cyber.gouv.fr.",
       "stayVigilant": "Stay alert: if in doubt, check through an official channel.",
       "askSomeone": "If in doubt, ask someone you trust before acting.",
-      "addMoreContext": "Paste the full message, with the sender and any link."
+      "addMoreContext": "Paste the full message, with the sender and any link.",
+      "doNotReply": "Do not reply or call the sender back using the details they give."
     },
     "extractedTitle": "Text read from the file",
     "newAnalysis": "New analysis",
@@ -612,5 +613,32 @@
       "oldDomain": "Long-established domain",
       "noActionRequested": "No risky action requested"
     }
+  },
+  "assistant": {
+    "title": "Ask the assistant",
+    "intro": "The assistant knows this result. Ask what to do, how to check, or how to report it.",
+    "placeholder": "E.g.: I already clicked the link, what should I do?",
+    "send": "Send",
+    "you": "You",
+    "assistant": "Verifia assistant",
+    "thinking": "The assistant is typing…",
+    "notice": "AI-generated answers may contain mistakes. Never send a password, code or card number.",
+    "suggestions": [
+      "I already clicked or paid, what now?",
+      "How can I check this myself?",
+      "Where can I report this message?"
+    ],
+    "errors": {
+      "assistantUnavailable": "The assistant is not enabled on this server yet.",
+      "assistantPremium": "The assistant is included in the Premium and Professional plans.",
+      "chatQuotaReached": "You have used all your assistant messages this month.",
+      "rateLimited": "Too many messages in a short time. Try again in a minute.",
+      "noContext": "Run an analysis first.",
+      "badRequest": "Invalid message (2,000 characters maximum).",
+      "network": "Cannot reach the assistant. Check your connection.",
+      "generic": "The assistant could not answer. Please try again."
+    },
+    "seePlans": "See plans",
+    "disabled": "The assistant is not enabled on this server yet."
   }
 }

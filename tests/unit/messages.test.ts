@@ -41,7 +41,8 @@ describe("textes du résultat", () => {
     const all = new Set<string>(["addMoreContext"]);
     const fakeSignals = Object.keys(SIGNALS).map((code) => ({ code, polarity: "suspicious" as const, source: "observed" as const, weight: 0.5 }));
     for (const level of ["low", "moderate", "high"] as const)
-      for (const cat of [null, "marketplace", "housing"] as const) recommend(level, cat, fakeSignals).forEach((r) => all.add(r));
+      for (const cat of [null, "marketplace", "housing"] as const)
+        for (const links of [true, false]) recommend(level, cat, fakeSignals, links).forEach((r) => all.add(r));
     for (const r of all) {
       expect(fr.result.reco).toHaveProperty(r);
       expect(en.result.reco).toHaveProperty(r);

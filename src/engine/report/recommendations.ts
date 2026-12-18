@@ -4,12 +4,12 @@ import type { CategoryCode, RiskLevel, Signal } from "../types";
  * Recommandations sous forme de codes, traduits par l'interface
  * (messages/*.json → result.reco.*). Choisies selon les indices trouvés.
  */
-export function recommend(level: RiskLevel | null, category: CategoryCode | null, signals: Signal[]): string[] {
+export function recommend(level: RiskLevel | null, category: CategoryCode | null, signals: Signal[], hasLinks = true): string[] {
   const has = (code: string) => signals.some((s) => s.code === code && s.polarity === "suspicious");
   const out = new Set<string>();
 
   if (level === "high" || level === "moderate") {
-    out.add("doNotClick");
+    out.add(hasLinks ? "doNotClick" : "doNotReply");
     out.add("doNotPay");
   }
   if (has("codeRequest")) out.add("neverShareCode");

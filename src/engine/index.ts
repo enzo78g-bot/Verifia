@@ -110,7 +110,7 @@ export async function analyze(input: AnalysisInput, deps: EngineDeps = {}): Prom
     reassuring,
     checks,
     limitations,
-    recommendations: recommend(level, category, suspicious),
+    recommendations: recommend(level, category, suspicious, entities.urls.length > 0),
     aiSummary: aiOk?.summary ?? null,
     usage: aiOk?.usage ?? base.usage,
   };

@@ -545,7 +545,8 @@
       "ifPaidCallBank": "Si vous avez déjà payé ou donné des informations, appelez votre banque tout de suite et consultez 17cyber.gouv.fr.",
       "stayVigilant": "Restez attentif : en cas de doute, vérifiez par un moyen officiel.",
       "askSomeone": "En cas de doute, demandez l'avis d'un proche avant d'agir.",
-      "addMoreContext": "Collez le message en entier, avec l'expéditeur et le lien éventuel."
+      "addMoreContext": "Collez le message en entier, avec l'expéditeur et le lien éventuel.",
+      "doNotReply": "Ne répondez pas et ne rappelez pas l'expéditeur avec les coordonnées qu'il donne."
     },
     "extractedTitle": "Texte lu dans le fichier",
     "newAnalysis": "Nouvelle analyse",
@@ -612,5 +613,32 @@
       "oldDomain": "Nom de domaine ancien",
       "noActionRequested": "Aucune action risquée demandée"
     }
+  },
+  "assistant": {
+    "title": "Poser une question à l'assistant",
+    "intro": "L'assistant connaît ce résultat. Demandez-lui ce que vous devez faire, comment vérifier ou comment signaler.",
+    "placeholder": "Ex. : J'ai déjà cliqué sur le lien, que dois-je faire ?",
+    "send": "Envoyer",
+    "you": "Vous",
+    "assistant": "Assistant Verifia",
+    "thinking": "L'assistant écrit…",
+    "notice": "Réponses générées par une IA : elles peuvent contenir des erreurs. N'envoyez jamais de mot de passe, de code ou de numéro de carte.",
+    "suggestions": [
+      "J'ai déjà cliqué ou payé, que faire ?",
+      "Comment vérifier par moi-même ?",
+      "Où signaler ce message ?"
+    ],
+    "errors": {
+      "assistantUnavailable": "L'assistant n'est pas encore activé sur ce serveur.",
+      "assistantPremium": "L'assistant est inclus dans les offres Premium et Professionnel.",
+      "chatQuotaReached": "Vous avez utilisé tous vos messages d'assistant ce mois-ci.",
+      "rateLimited": "Trop de messages en peu de temps. Réessayez dans une minute.",
+      "noContext": "Lancez d'abord une analyse.",
+      "badRequest": "Message non valide (2 000 caractères maximum).",
+      "network": "Impossible de joindre l'assistant. Vérifiez votre connexion.",
+      "generic": "L'assistant n'a pas pu répondre. Réessayez."
+    },
+    "seePlans": "Voir les offres",
+    "disabled": "L'assistant n'est pas encore activé sur ce serveur."
   }
 }

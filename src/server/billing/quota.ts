@@ -13,8 +13,18 @@ export type Quota = { ok: boolean; limit: number | null; used: number; consume: 
  */
 export async function checkQuota(args: { userId: string | null; anonKey: string; kind: QuotaKind }): Promise<Quota> {
   const plan = args.userId ? await getUserPlan(args.userId) : null;
+  // Essai de l'assistant pour les comptes gratuits, réglable (0 par défaut).
+  const freeChat = Math.max(0, Number(process.env.ASSISTANT_FREE_MESSAGES ?? 0) || 0);
   const limit =
-    args.kind === "analyses" ? (plan ? plan.dailyAnalyses : ANON_DAILY_ANALYSES) : plan ? plan.monthlyChat : 0;
+    args.kind === "analyses"
+      ? plan
+        ? plan.dailyAnalyses
+        : ANON_DAILY_ANALYSES
+      : plan
+        ? plan.code === "free"
+          ? Math.max(plan.monthlyChat ?? 0, freeChat)
+          : plan.monthlyChat
+        : 0;
   const subject = plan?.orgId ? `org:${plan.orgId}` : args.userId ? `user:${args.userId}` : `anon:${args.anonKey}`;
   const windowSeconds = args.kind === "analyses" ? 86_400 : 31 * 86_400;
   const admin = createAdminClient();
